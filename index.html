@@ -4,1324 +4,1264 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flash Card Piirou</title>
-<meta property="og:title" content="Flash Card Piirou">
-<meta property="og:description" content="Apprendre le reo Māòhi avec des flashcards">
-<meta property="og:type" content="website">
 <style>
-:root{
-  --bleu:#1f3a5f; --bleu2:#4a7fa7; --bleu3:#2f5f84;
-  --fond:#f3f6f9; --texte:#1f2933; --gris:#637381; --bord:#d5dee8;
-  --ok:#2f7d5b; --okf:#e3f3ea; --err:#a8483f; --errf:#f8e5e2;
-  --sable:#f7f3e8; --or:#b8975a; --orv:#e0b84d; --orf:#fbf3d9;
-}
+:root{--bleu:#1f3a5f;--bleu2:#4a7fa7;--fond:#f3f6f9;--texte:#1f2933;--gris:#637381;--bord:#d5dee8;
+  --ok:#2f7d5b;--okf:#e3f3ea;--err:#a8483f;--errf:#f8e5e2;--sable:#f7f3e8;--or:#b8975a;--orv:#e0b84d;--orf:#fbf3d9}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;padding-bottom:72px;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  background:var(--fond);color:var(--texte);line-height:1.55}
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.5}
 body.sansnav{padding-bottom:0}
 #app{flex:1;display:flex;flex-direction:column}
-h1,h2,h3,.txt,.mot,summary{font-family:Georgia,"Times New Roman",serif}
-h2{margin:0;color:var(--bleu)}
-button{font:inherit;padding:8px 14px;border:1px solid var(--bleu);background:#fff;color:var(--bleu);border-radius:10px;cursor:pointer;transition:background .15s}
-button:hover:not(:disabled){background:#eef3f8}
-button:disabled{opacity:.4;cursor:not-allowed}
+h1,h2,h3,.mot,.txt{font-family:Georgia,"Times New Roman",serif}
+h2,h3{margin:0;color:var(--bleu)}
+button{font:inherit;padding:8px 14px;border:1px solid var(--bleu);background:#fff;color:var(--bleu);border-radius:10px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
 button.primaire{background:var(--bleu);color:#fff}
-button.primaire:hover:not(:disabled){background:#2a4d7a}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(74,127,167,.45);outline-offset:1px}
-input,select,textarea{font:inherit;padding:9px;border:1px solid var(--bord);border-radius:10px;background:#fff}
+button.lien{background:none;border:0;text-decoration:underline;padding:6px 0;color:inherit}
+button.rouge{border-color:var(--err);color:var(--err)}
+input,textarea{font:inherit;padding:9px;border:1px solid var(--bord);border-radius:10px;background:#fff}
+input[type=text],input[type=password],input[type=number]{width:100%}
 textarea{width:100%;min-height:80px}
-.lien{background:none;border:0;text-decoration:underline;padding:6px 0;color:inherit}
+:focus-visible{outline:3px solid rgba(74,127,167,.45);outline-offset:1px}
 .msg{font-size:.88rem;color:var(--gris)}
 .centre{text-align:center}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
-.timer{color:var(--err);font-weight:bold}
-.card{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(31,58,95,.06)}
-.card h3{margin:0 0 10px;color:var(--bleu);font-size:1.08rem}
-.badge{font-size:.8rem;color:var(--ok);font-weight:normal;margin-left:6px;font-family:system-ui,sans-serif}
+.card{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:1.08rem}
 .consigne{background:var(--sable);border-left:4px solid var(--or);padding:10px 14px;margin:12px 0;border-radius:6px}
 .consigne:empty{display:none}
-.txt{font-size:1.18rem;line-height:1.75;background:#f8fafc;padding:12px 14px;border-radius:10px;margin-bottom:10px;border:1px solid #e8eef4}
-.img img{max-width:100%;max-height:170px;border-radius:10px;display:block;margin:0 auto 8px}
-.barre{height:8px;background:#dde6ee;border-radius:6px;overflow:hidden;margin-top:5px}
+.txt{font-size:1.15rem;line-height:1.7;background:#f8fafc;padding:12px 14px;border-radius:10px;margin-bottom:10px;border:1px solid #e8eef4}
+.img img{max-width:100%;max-height:200px;border-radius:10px;display:block;margin:0 auto 8px}
+.barre{height:8px;background:#dde6ee;border-radius:6px;overflow:hidden}
 .barre i{display:block;height:100%;background:var(--bleu2);width:0;transition:width .35s}
-.prog{margin:8px 0 6px;font-size:.88rem;color:var(--gris)}
-
-/* En-tête */
+.prog{margin:8px 0;font-size:.88rem;color:var(--gris)}
+ 
+/* En-tête et navigation */
 header{background:linear-gradient(135deg,#16304f,var(--bleu));color:#fff;padding:10px 16px 8px;border-bottom:3px solid var(--or);position:relative}
-.entete{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header h1{margin:0;font-size:1.05rem;font-weight:600}
-.marque{font-family:Georgia,serif;font-size:1.3rem;font-weight:bold;letter-spacing:1px;color:#fff;white-space:nowrap}
-.marque img{height:34px;width:auto;display:block}
+.entete{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marque{font-family:Georgia,serif;font-size:1.3rem;font-weight:bold;letter-spacing:1px;color:#fff}
 .stats{display:flex;align-items:center;gap:14px;font-weight:700}
-.stats .lien{color:#fff;font-size:1.3rem;text-decoration:none;padding:2px 6px}
-.objectif{max-width:880px;margin:6px auto 0;display:flex;align-items:center;gap:10px;font-size:.8rem}
-.objectif .barre{flex:1;background:rgba(255,255,255,.22);margin:0;height:7px}
+.stats button{color:#fff;border-color:transparent;background:none;font-size:1.2rem}
+.objectif{max-width:760px;margin:6px auto 0;display:flex;align-items:center;gap:10px;font-size:.8rem}
+.objectif .barre{flex:1;background:rgba(255,255,255,.22)}
 .objectif .barre i{background:var(--orv)}
-.objectif .msg,.etat{color:#dbe8f5;font-size:.78rem}
-.etat.ok{color:#bfe6d2}.etat.err{color:#f5cfca}
-.menu{position:absolute;right:10px;top:100%;z-index:30;background:#fff;color:var(--texte);border:1px solid var(--bord);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(31,58,95,.18);min-width:230px}
-.menu a{color:var(--bleu);display:block;padding:5px 0}
+.etat{color:#dbe8f5;font-size:.78rem}.etat.ok{color:#bfe6d2}.etat.err{color:#f5cfca}
+.menu{position:absolute;right:10px;top:100%;z-index:30;background:#fff;color:var(--texte);border:1px solid var(--bord);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(31,58,95,.18);min-width:230px;display:flex;flex-direction:column;align-items:flex-start}
 .menu[hidden]{display:none}
-
-/* Navigation du bas */
 nav.bas{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#fff;border-top:1px solid var(--bord);padding-bottom:env(safe-area-inset-bottom)}
-nav.bas button{flex:1;border:0;border-radius:0;background:none;padding:8px 4px 7px;color:var(--gris);font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.78rem;position:relative}
-nav.bas button .ic{font-size:1.45rem;line-height:1.2}
+nav.bas button{flex:1;border:0;border-radius:0;background:none;padding:8px 4px;color:var(--gris);font-weight:600;display:flex;flex-direction:column;align-items:center;font-size:.8rem;position:relative}
+nav.bas button .ic{font-size:1.4rem;line-height:1.2}
 nav.bas button.actif{color:var(--bleu);background:#eef3f8;box-shadow:inset 0 3px 0 var(--or)}
-nav.bas .pastille{position:absolute;top:3px;left:calc(50% + 6px);background:var(--err);color:#fff;border-radius:999px;font-size:.7rem;padding:0 6px;min-width:18px;line-height:18px;font-weight:700}
-
-main{width:100%;max-width:640px;margin:0 auto;padding:14px 14px 10px;flex:1}
-.titreNiv{margin:6px 0 4px}
-
-/* Chemin de leçons */
-.chemin{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0 24px}
-.noeud{display:flex;flex-direction:column;align-items:center;width:170px;transform:translateX(var(--dx));position:relative}
-.rond{width:80px;height:80px;border-radius:50%;border:0;font-size:2rem;font-weight:700;background:var(--bleu2);color:#fff;box-shadow:0 7px 0 var(--bleu3);display:flex;align-items:center;justify-content:center;padding:0}
-.rond:hover:not(:disabled){background:#5a8fb5}
-.rond:active{transform:translateY(4px);box-shadow:0 3px 0 var(--bleu3)}
-.noeud.fait .rond{background:var(--orv);box-shadow:0 7px 0 #a98a2e;color:#fff}
-.noeud.verrou .rond{background:#cfd8e1;box-shadow:0 7px 0 #aab6c2;color:#8a97a5}
-.noeud.courant .rond{animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 7px 0 var(--bleu3),0 0 0 0 rgba(74,127,167,.5)}50%{box-shadow:0 7px 0 var(--bleu3),0 0 0 14px rgba(74,127,167,0)}}
-.noeud .nom{margin-top:10px;font-weight:600;color:var(--bleu);text-align:center;font-size:.92rem;line-height:1.3}
-.noeud.verrou .nom{color:var(--gris)}
-.etoiles{letter-spacing:2px;color:var(--orv);font-size:1rem;margin-top:8px}
+nav.bas .pastille{position:absolute;top:3px;left:calc(50% + 6px);background:var(--err);color:#fff;border-radius:999px;font-size:.7rem;padding:0 6px;min-width:18px;line-height:18px}
+main{width:100%;max-width:760px;margin:0 auto;padding:14px 14px 10px;flex:1}
+.pied{background:#16304f;color:#cfdcea;text-align:center;padding:16px 14px;font-size:.85rem;border-top:3px solid var(--or);margin-top:24px}
+.pied em{display:block;margin-top:3px;font-family:Georgia,serif;color:#e6d3a8}
+ 
+/* Liste des leçons */
+.lecon{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bord);border-radius:14px;padding:12px 14px;margin-bottom:10px;width:100%;text-align:left;color:var(--texte)}
+.lecon.verrou{opacity:.55}
+.lecon .num{width:44px;height:44px;border-radius:50%;background:var(--bleu2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.lecon.fait .num{background:var(--orv)}
+.lecon .titre{flex:1;font-weight:600;color:var(--bleu)}
+.etoiles{color:var(--orv);letter-spacing:2px;white-space:nowrap}
 .etoiles .vide{color:#d5dee8}
-.bulle{position:absolute;top:-30px;background:#fff;color:var(--bleu);border:2px solid var(--bord);border-radius:10px;padding:2px 10px;font-weight:700;font-size:.78rem;letter-spacing:.5px}
-.bulle:after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid var(--bord);border-bottom:2px solid var(--bord);transform:translateX(-50%) rotate(45deg)}
-
-/* Feuille (fenêtre d'une leçon) */
+ 
+/* Feuille d'une leçon */
 .feuille{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .feuille[hidden]{display:none}
 .feuille .fond{position:absolute;inset:0;background:rgba(22,48,79,.45)}
-.feuille .boite{position:relative;background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
-.feuille h3{margin:0 0 6px;font-size:1.3rem;color:var(--bleu)}
+.feuille .boite{position:relative;background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
 .puces{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .puces span{background:#eef3f8;border-radius:999px;padding:3px 12px;font-family:Georgia,serif}
-
-/* Rappel */
+ 
+/* Rappels */
 .boites{display:flex;align-items:flex-end;gap:8px;height:90px;margin:12px 0 4px}
 .bt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.78rem;color:var(--gris)}
 .bt i{display:block;width:100%;background:var(--bleu2);border-radius:6px 6px 0 0;min-height:3px}
 .bt.m i{background:var(--orv)}
-.gros{font-size:2rem;font-weight:700;color:var(--bleu)}
 .grille3{display:flex;gap:10px;text-align:center}
 .grille3>div{flex:1;background:#f8fafc;border-radius:10px;padding:8px 4px}
 .grille3 b{display:block;font-size:1.4rem;color:var(--bleu)}
 details.fiche{background:#fff;border:1px solid var(--bord);border-radius:12px;margin-bottom:10px;padding:10px 14px}
 details.fiche summary{cursor:pointer;font-weight:bold;color:var(--bleu)}
-details.fiche[open] summary{margin-bottom:8px}
-
+ 
 /* Sons */
-.son{display:inline-flex;align-items:center;gap:5px;min-height:36px;min-width:44px;justify-content:center;padding:2px 11px;margin:0 2px;border-radius:999px;font-family:Georgia,"Times New Roman",serif;font-size:1.05em;line-height:1.2;vertical-align:baseline}
-.son .ico{font-size:.78em;opacity:.7}
-.son.joue{background:var(--bleu);color:#fff}
-.son.charge{opacity:.6;cursor:progress}
+.son{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:2px 11px;margin:0 2px;border-radius:999px;font-family:Georgia,serif}
+.son.charge{opacity:.6}
 .son.indispo{opacity:.45;border-style:dashed}
-.son:disabled{border-style:dashed;cursor:not-allowed}
-.son.gros{font-size:1.6rem;min-width:64px;min-height:56px;border-radius:16px}
-.grilleSons{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem;margin:6px 0}
-.grilleSons th{font-size:.85rem;padding:6px 3px;background:#e6edf4;color:var(--bleu);border:1px solid var(--bord)}
-.grilleSons td{padding:5px 3px;border:1px solid var(--bord)}
-.grilleSons .son{width:100%;min-height:44px;margin:0;padding:2px 4px;font-size:1.15em}
-
-/* Écran d'exercice (plein écran) */
+.son:disabled{border-style:dashed}
+ 
+/* Exercices (plein écran) */
 #runner{position:fixed;inset:0;z-index:50;background:var(--fond);display:none;flex-direction:column}
 #runner.ouvert{display:flex}
 .run-top{display:flex;align-items:center;gap:12px;padding:12px 14px;max-width:720px;margin:0 auto;width:100%}
 .run-top .x{border:0;background:none;font-size:1.4rem;color:var(--gris);padding:2px 8px}
-.run-top .barre{flex:1;height:14px;margin:0;border-radius:8px}
+.run-top .barre{flex:1;height:14px;border-radius:8px}
 .run-top .barre i{background:var(--ok);border-radius:8px}
 .run-corps{flex:1;overflow:auto;padding:6px 16px 20px;max-width:720px;margin:0 auto;width:100%}
 .run-bas{border-top:1px solid var(--bord);background:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.run-bas>*{max-width:688px;margin-left:auto;margin-right:auto}
-.invite{font-size:1.25rem;font-weight:700;color:var(--bleu);margin:10px 0 12px}
+.run-bas>*{max-width:688px;margin:0 auto}
+.invite{font-size:1.2rem;font-weight:700;color:var(--bleu);margin:10px 0}
+.mot{font-size:1.9rem;font-weight:600;color:var(--bleu);line-height:1.3;text-align:center;margin:10px 0}
 .grosbtn{display:block;width:100%;padding:14px;font-size:1rem;font-weight:700;border-radius:14px;border:0;border-bottom:4px solid rgba(0,0,0,.25);text-transform:uppercase;letter-spacing:.5px;color:#fff;background:var(--bleu)}
-.grosbtn:hover:not(:disabled){background:#2a4d7a}
-.grosbtn:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
-.grosbtn:disabled{background:#cfd8e1;color:#8a97a5;border-bottom-color:#aab6c2;opacity:1}
-.grosbtn.vert{background:var(--ok)}.grosbtn.vert:hover:not(:disabled){background:#276a4d}
-.grosbtn.rouge{background:var(--err)}.grosbtn.rouge:hover:not(:disabled){background:#913e36}
+.grosbtn.vert{background:var(--ok)}
+.grosbtn.rouge{background:var(--err)}
+.grosbtn:disabled{background:#cfd8e1;color:#8a97a5;border-bottom-color:#aab6c2}
 .duo{display:flex;gap:10px}.duo .grosbtn{flex:1}
-.mot{font-size:2rem;font-weight:600;color:var(--bleu);line-height:1.3}
-.flip{perspective:1000px;cursor:pointer;margin:8px 0 4px;-webkit-tap-highlight-color:transparent}
-.flip .in{position:relative;min-height:270px;transition:transform .5s;transform-style:preserve-3d}
-.flip.retourne .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:2px solid var(--bord);border-bottom-width:5px;border-radius:20px;background:#fff;text-align:center}
-.face.verso{transform:rotateY(180deg);background:var(--sable);border-color:#e6d9b3}
-.choix{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.choix button{text-align:left;padding:14px 16px;border:2px solid var(--bord);border-bottom-width:4px;border-radius:14px;background:#fff;color:var(--texte);font-size:1.05rem}
-.choix button.sel{border-color:var(--bleu2);background:#eaf2f9}
-.choix button.bon{border-color:var(--ok);background:var(--okf)}
-.choix button.mauvais{border-color:var(--err);background:var(--errf)}
-.choix button:disabled{opacity:1}
-.saisie{width:100%;font-size:1.3rem;padding:14px;border:2px solid var(--bord);border-bottom-width:4px;border-radius:14px;font-family:Georgia,serif;margin-top:10px}
-.saisie.bon{border-color:var(--ok);background:var(--okf)}
-.saisie.presque{border-color:var(--or);background:var(--orf)}
-.saisie.mauvais{border-color:var(--err);background:var(--errf)}
-.cars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.cars button{min-width:42px;padding:6px 0;font-family:Georgia,serif;font-size:1.15rem}
-.retourfb{border-radius:14px;padding:10px 14px;margin-bottom:10px}
-.retourfb.bon{background:var(--okf);color:var(--ok)}
-.retourfb.presque{background:var(--orf);color:#7a5e12}
-.retourfb.mauvais{background:var(--errf);color:var(--err)}
-.retourfb b{font-size:1.1rem}
-.retourfb .son{color:var(--bleu)}
-.liste-mots{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:4px 14px;margin:10px 0}
-.liste-mots .lg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bord)}
-.liste-mots .lg:last-child{border-bottom:0}
-.liste-mots .mot2{font-family:Georgia,serif;font-size:1.2rem;color:var(--bleu)}
-.oral{border:1px dashed var(--bleu2);border-radius:12px;padding:10px 14px;margin:12px 0;background:#f8fbfd}
+.enr{text-align:center;margin:16px 0}
+.timer{color:var(--err);font-weight:bold;font-size:1.2rem}
+.resultat{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:12px 14px;margin:12px 0;text-align:center}
+.resultat.ok{border-color:var(--ok);background:var(--okf)}
+.resultat.ko{border-color:var(--err);background:var(--errf)}
+.note{display:flex;flex-direction:column;align-items:center}
+.note b{font-size:2rem;line-height:1.1}
+.note small{color:var(--gris)}
+.valid{font-weight:700;padding:6px 12px;border-radius:999px;display:inline-block;margin-top:6px}
+.valid.ok{background:var(--okf);color:var(--ok)}
+.valid.ko{background:var(--errf);color:var(--err)}
+.detail{font-size:.9rem;color:var(--gris);margin-top:6px}
 audio{width:100%;margin:6px 0}
 .fin{text-align:center;padding-top:30px}
-.fin .grandemoji{font-size:4.5rem}
 .fin h2{font-size:1.7rem;margin:6px 0}
-.fin .etoiles{font-size:2.6rem;margin:6px 0 14px}
-.fin .stats3{display:flex;gap:10px;justify-content:center;margin:14px 0}
-.fin .stats3>div{flex:1;max-width:150px;border:2px solid var(--bord);border-radius:14px;padding:8px 4px;background:#fff}
-.fin .stats3 small{display:block;font-weight:700;letter-spacing:.5px;color:var(--gris);font-size:.7rem}
-.fin .stats3 b{font-size:1.5rem;color:var(--bleu)}
+.stats3{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.stats3>div{flex:1;max-width:150px;border:2px solid var(--bord);border-radius:14px;padding:8px 4px;background:#fff}
+.stats3 small{display:block;font-weight:700;color:var(--gris);font-size:.7rem}
+.stats3 b{font-size:1.4rem;color:var(--bleu)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bleu);color:#fff;padding:9px 16px;border-radius:12px;z-index:70;font-size:.92rem;display:none;max-width:90vw;text-align:center}
-
-/* Connexion */
-.login{width:calc(100% - 28px);max-width:400px;margin:48px auto;background:#fff;padding:28px;border-radius:16px;border:1px solid var(--bord);box-shadow:0 6px 24px rgba(31,58,95,.10);border-top:4px solid var(--bleu)}
+ 
+/* Connexion et espace enseignant */
+.login{width:calc(100% - 28px);max-width:420px;margin:40px auto;background:#fff;padding:28px;border-radius:16px;border:1px solid var(--bord);border-top:4px solid var(--bleu)}
 .login h1{color:var(--bleu);font-size:1.4rem;margin:0 0 6px}
-.login .marque{color:var(--or);font-size:1rem;margin-bottom:14px}
-.login label,#profLogin label{display:block;margin:10px 0}
-.login input{width:100%}
-
-/* Espace enseignant */
-table{width:100%;border-collapse:collapse;background:#fff;font-size:.93rem;border-radius:8px;overflow:hidden}
-th,td{border:1px solid var(--bord);padding:7px 9px;text-align:left}
+.login label{display:block;margin:10px 0}
+.login .memo{display:flex;gap:8px;align-items:center;font-size:.92rem}
+.login .memo input{width:auto}
+.login button.primaire{width:100%;margin-top:10px;padding:12px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}
+th,td{border:1px solid var(--bord);padding:6px 8px;text-align:left}
 th{background:#e6edf4;color:var(--bleu)}
 .defile{overflow-x:auto}
 .grand{font-size:1.9rem;font-weight:bold;letter-spacing:5px;color:var(--bleu);font-family:ui-monospace,Menlo,monospace}
 .ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bord)}
 .grille{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-.grille label{flex:1 1 130px}.grille input{width:100%}
-.pied{background:#16304f;color:#cfdcea;text-align:center;padding:16px 14px;font-size:.85rem;border-top:3px solid var(--or);margin:24px -14px 0}
-.pied em{display:block;margin-top:3px;font-family:Georgia,serif;color:#e6d3a8;letter-spacing:.5px}
-#app>.pied{margin:24px 0 0}
-
-/* Cartes audio (mot et image) */
-.flip.audio .in{min-height:360px}
-.flip.audio .face{padding:12px}
-.note{display:flex;flex-direction:column;align-items:center;gap:2px}
-.note b{font-size:2.2rem;font-variant-numeric:tabular-nums;line-height:1}
-.note small{color:var(--gris)}
-.note.ok b{color:var(--ok)} .note.ko b{color:var(--err)}
-.valid{font-weight:700;padding:6px 12px;border-radius:999px}
-.valid.ok{background:var(--okf);color:var(--ok)} .valid.ko{background:var(--errf);color:var(--err)}
-.rep{text-align:center}
+.grille label{flex:1 1 130px}
+.blanc{color:#fff;border-color:transparent}
 </style>
 </head>
-<body>
-
-<!-- ==================================================================== -->
-<!--  RÉGLAGES — à modifier avec le Bloc-notes                             -->
-<!--  Le contenu (leçons, cartes, images, sons, fiches) est lu dans Drive.  -->
-<!--  data-titre      : titre de l'application                              -->
-<!--  data-nom1/2     : nom des deux niveaux (onglets du bas)               -->
-<!--  data-sous1/2    : sous-titre affiché sous le nom du niveau            -->
-<!--  data-rappel     : nom de l'onglet de révision                         -->
-<!--  data-parcours   : "sequentiel" (les leçons se débloquent une à une)   -->
-<!--                    ou "libre" (toutes les leçons sont ouvertes)        -->
-<!--  data-objectif   : objectif quotidien en points                        -->
-<!-- ==================================================================== -->
-<div id="reglages" hidden
-     data-titre="Flash Card Piirou"
-     data-nom1="Niveau 1"
-     data-sous1="Reconnaître : écouter, lire, choisir"
-     data-nom2="Niveau 2"
-     data-sous2="Produire : écrire et dire"
-     data-rappel="Rappel"
-     data-parcours="sequentiel"
-     data-objectif="30"></div>
-
+<body class="sansnav">
+ 
 <div id="app"></div>
 <div id="feuille" class="feuille" hidden></div>
 <div id="runner"></div>
 <div id="toast"></div>
-
+ 
 <script>
 (function(){
 'use strict';
-
-/* ---------- Affichage des erreurs ---------- */
-window.addEventListener('error',function(ev){
-  var b=document.getElementById('erreurJs');
-  if(!b){b=document.createElement('div');b.id='erreurJs';
-    b.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#b91c1c;color:#fff;padding:8px 12px;font:14px sans-serif;z-index:99';
-    document.body.appendChild(b)}
-  b.textContent='Erreur : '+(ev.message||'inconnue')+' (ligne '+(ev.lineno||'?')+')';
-});
-
-/* ---------- Outils ---------- */
-var $=function(s,r){return (r||document).querySelector(s)};
-var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var R=$('#reglages').dataset;
-var TITRE=R.titre||'Flash Card Piirou';
-var NOM_RAPPEL=R.rappel||'Rappel';
-var NOMS={1:R.nom1||'Niveau 1',2:R.nom2||'Niveau 2'};
-var SOUS={1:R.sous1||'',2:R.sous2||''};
-var PARCOURS=(R.parcours||'sequentiel')!=='libre';
-var OBJECTIF=Number(R.objectif)||30;
-var INTERV=[0,0,1,3,7,14,30];   // jours avant la prochaine révision, selon la boîte (Leitner)
-document.title=TITRE;
-
-var MARQUE='<div class="marque">Piirou</div>';
-var PIED='<footer class="pied"><div>Tous droits réservés. Piirou© · version flashcards</div><em>fatuhia e Piirou</em></footer>';
-
-function norm(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
-function canon(s){return String(s||'').normalize('NFC').replace(/[’‘'`ʼ]/g,'ʻ').replace(/\s+/g,' ').trim().toLowerCase()}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ 
+/* ==================== RÉGLAGES ==================== */
+// Adresse de votre déploiement Apps Script (se termine par /exec)
+var API = 'VOTRE-URL-APPS-SCRIPT/exec';
+var TITRE = 'Flash Card Piirou';
+var LIBELLE = { 1: 'Intermédiaire', 2: 'Confirmé' };
+var NOM_RAPPEL = 'Rappels';
+var TENTATIVES = 3;                 // essais par carte avant retour dans « Rappels »
+var SEUIL = { 1: 80, 2: 75 };       // % de réussite : 1 = similarité globale, 2 = prosodie
+var OBJECTIF = 30;                  // points par jour
+var INTERV = [0,0,1,3,7,14,30];     // jours avant révision selon la boîte
+var CLE_LS = 'piirou_session';
+var PIED = '<footer class="pied"><div>Tous droits réservés. Piirou© · version flashcards</div><em>fatuhia e Piirou</em></footer>';
+document.title = TITRE;
+ 
+/* ==================== OUTILS ==================== */
+var $ = function(s, r){ return (r || document).querySelector(s) };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)) };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
 function riche(s){
-  return esc(s)
-    .replace(/&lt;(\/?)(b|i|u|em|strong)&gt;/gi,'<$1$2>')
-    .replace(/&lt;br\s*\/?&gt;/gi,'<br>')
-    .replace(/&amp;nbsp;/g,'&nbsp;')
-    .replace(/<br>[ \t]*\n/g,'<br>')
-    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
-    .replace(/\n/g,'<br>')
-    .replace(/\{\{grille-voyelles\}\}/g,grilleVoyelles)
-    .replace(/\{\{([^|{}]+)\|([^{}]+?)\}\}/g,function(m,t,c){return pastille(t.trim(),c.trim())});
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')
+    .replace(/\{\{([^|{}]+)\|([^{}]+?)\}\}/g, function(m, t, c){ return pastille(t.trim(), c.trim()) });
 }
-function dateCourte(t){return new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
-function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
-function h36(s){var x=0;s=String(s);for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return (x>>>0).toString(36)}
-function melange(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function auj(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)}
-var tToast=null;
-function toast(t){var e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tToast);tToast=setTimeout(function(){e.style.display='none'},2600)}
-
-/* ---------- Prononciation : pastilles et grille des voyelles ---------- */
-var VOYELLES='aeiou';
-var GRILLE_SONS=[
-  {dossier:'voyelles',titre:'Te āreo (noa)',car:['a','e','i','o','u']},
-  {dossier:'tui',titre:'Tuì',car:['à','è','ì','ò','ù']},
-  {dossier:'taumi',titre:'Tāumi',car:['ā','ē','ī','ō','ū']},
-  {dossier:'tafare',titre:'Tāfare',car:['â','ê','î','ô','û']}
-];
-function slugJs(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
-function pastille(txt,cle){
-  var k=String(cle).split('/').map(function(x){return slugJs(x)}).join('/'),id=SONS[k];
-  if(!id)return '<button type="button" class="son" disabled title="Son pas encore disponible">'+txt+'</button>';
-  return '<button type="button" class="son" data-a="son" data-son="'+esc(id)+'" aria-label="Écouter '+txt.replace(/<[^>]*>/g,'')+'">'+txt+'<span class="ico" aria-hidden="true">🔊</span></button>';
+function slug(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') }
+function h36(s){ var x = 0; s = String(s); for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36) }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return a }
+function auj(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) }
+function fmt(s){ s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) }
+function dateCourte(t){ return new Date(t).toLocaleString('fr-FR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) }
+function etoiles(n){ var h = ''; for (var i = 1; i <= 3; i++) h += i <= n ? '★' : '<span class="vide">★</span>'; return '<span class="etoiles">' + h + '</span>' }
+var tToast = null;
+function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(tToast); tToast = setTimeout(function(){ e.style.display = 'none' }, 2800) }
+function setEtat(t, cl){ var e = $('#etat'); if (e) { e.textContent = t; e.className = 'etat ' + (cl || '') } }
+ 
+/* ==================== COMMUNICATION ==================== */
+var USER = null, MEMO = true, S = null, NOTES = null;
+var CONTENU_LECONS = { 1: [], 2: [] }, ALL = [], RAPPELS = [], SONS = {}, CONS = { 1: '', 2: '', R: '' }, MANQUANTS = [];
+var imgCache = {}, sonCache = {}, AU_EN_COURS = null;
+ 
+function appel(o){
+  if (API.indexOf('https://') !== 0) return Promise.reject(new Error('Adresse de l\'application non renseignée dans index.html'));
+  return fetch(API, { method: 'POST', body: JSON.stringify(o) })
+    .then(function(r){ if (!r.ok) throw new Error('Serveur injoignable (code ' + r.status + ')'); return r.json() })
+    .then(function(j){ if (j.erreur) throw new Error(j.erreur); return j });
 }
-function grilleVoyelles(){
-  var h='<table class="grilleSons"><tr>';
-  GRILLE_SONS.forEach(function(g){h+='<th>'+esc(g.titre)+'</th>'});
-  h+='</tr>';
-  for(var i=0;i<VOYELLES.length;i++){
-    h+='<tr>';
-    GRILLE_SONS.forEach(function(g){h+='<td>'+pastille(g.car[i],g.dossier+'/'+VOYELLES.charAt(i))+'</td>'});
-    h+='</tr>';
-  }
-  return h+'</table>';
+// Chaque requête élève envoie soit le jeton de session, soit le mot de passe saisi
+function auth(o){
+  o.nom = USER.nom; o.prenom = USER.prenom;
+  if (USER.token) o.token = USER.token; else o.pin = USER.pin;
+  return appel(o);
 }
-function btnSon(id){return '<button type="button" class="son gros" data-a="son" data-son="'+esc(id)+'" aria-label="Écouter">🔊</button>'}
-
-var sonCache={}, sonLoading={}, sonAudio=null, sonBtn=null;
-function chargeSons(ids){
-  var todo=ids.filter(function(i,p){return i&&ids.indexOf(i)===p&&!sonCache[i]&&!sonLoading[i]});
-  var lots=[];for(var i=0;i<todo.length;i+=25)lots.push(todo.slice(i,i+25));
-  return Promise.all(lots.map(function(lot){
-    var p=get({action:'sons',ids:lot}).then(function(j){
-      (j.sons||[]).forEach(function(s){sonCache[s.id]=URL.createObjectURL(b64Blob(s.data,s.mime))});
-      lot.forEach(function(x){delete sonLoading[x]});
-    }).catch(function(e){lot.forEach(function(x){delete sonLoading[x]});throw e});
-    lot.forEach(function(x){sonLoading[x]=p});
-    return p;
-  }));
-}
-function jouerSon(b){
-  var id=b.dataset.son;if(!id)return;
-  if(sonAudio){sonAudio.pause();if(sonBtn)sonBtn.classList.remove('joue')}
-  b.classList.remove('indispo');b.classList.add('charge');
-  var pr=sonCache[id]?Promise.resolve():(sonLoading[id]||chargeSons([id]));
-  return pr.then(function(){
-    b.classList.remove('charge');
-    if(!sonCache[id]){b.classList.add('indispo');b.title='Son indisponible';return}
-    var au=new Audio(sonCache[id]);sonAudio=au;sonBtn=b;
-    b.classList.add('joue');
-    au.onended=au.onerror=function(){b.classList.remove('joue')};
-    au.play().catch(function(){b.classList.remove('joue')});
-  }).catch(function(){b.classList.remove('charge');b.classList.add('indispo');b.title='Son indisponible : réessayez'});
-}
-document.addEventListener('toggle',function(ev){
-  var d=ev.target;
-  if(!d||!d.matches||!d.open||!d.matches('details.fiche'))return;
-  var ids=$$('[data-son]',d).map(function(x){return x.dataset.son});
-  if(ids.length)chargeSons(ids).catch(function(){});
-},true);
-
-/* ---------- Données ---------- */
-var LECONS={1:[],2:[]}, CONS={1:'',2:'',R:''}, ALL=[], RAPPELS=[], SONS={};
-var USER=null, S=null, PROF=null, NOTES_ETU=null;
-var imgCache={}, imgLoading={}, profAudioCache={};
-
-/* ---------- Communication avec Apps Script ---------- */
-// Adresse de votre déploiement Apps Script (elle se termine par /exec)
-var API='https://script.google.com/macros/s/AKfycbw9LFaA53jaYalg18uRvtmQXHGpH_vOWPpKQ63AVsg8tjb-tzqZQO-aLWWWFBRwPkedXQ/exec';
-function run(arg){
-  if(API.indexOf('https://')!==0)return Promise.reject(new Error('Adresse /exec non renseignée dans index.html'));
-  return fetch(API,{method:'POST',body:JSON.stringify(arg)}).then(function(r){if(!r.ok)throw new Error('Serveur injoignable (code '+r.status+')');return r.json()})
-    .then(function(j){if(j&&j.erreur)throw new Error(j.erreur);return j});
-}
-function post(o){return run(o)}
-function postEtu(o){o.pin=USER.pin;return post(o)}
-function get(p){p.nom=USER.nom;p.prenom=USER.prenom;return postEtu(p)}
-function b64Blob(b64,type){
-  var bin=atob(b64),arr=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-  return new Blob([arr],{type:type||'audio/mpeg'});
+function b64Blob(b64, type){
+  var bin = atob(b64), arr = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: type || 'audio/mpeg' });
 }
 function blobB64(blob){
-  return new Promise(function(res,rej){
-    var fr=new FileReader();
-    fr.onload=function(){res(String(fr.result).split(',')[1])};
-    fr.onerror=function(){rej(new Error('lecture impossible'))};
+  return new Promise(function(res, rej){
+    var fr = new FileReader();
+    fr.onload = function(){ res(String(fr.result).split(',')[1]) };
+    fr.onerror = function(){ rej(new Error('lecture impossible')) };
     fr.readAsDataURL(blob);
   });
 }
-
-/* ---------- Images (chargement paresseux depuis Drive) ---------- */
+function memoLocal(){ try { return JSON.parse(localStorage.getItem(CLE_LS) || 'null') } catch (e) { return null } }
+function enregistreLocal(){
+  try {
+    if (USER && USER.token && MEMO) localStorage.setItem(CLE_LS, JSON.stringify({ nom: USER.nom, prenom: USER.prenom, token: USER.token }));
+    else localStorage.removeItem(CLE_LS);
+  } catch (e) {}
+}
+ 
+/* ==================== IMAGES ET SONS (chargement à la demande) ==================== */
 function fetchImage(id){
-  if(imgCache[id])return Promise.resolve(imgCache[id]);
-  if(imgLoading[id])return imgLoading[id];
-  return imgLoading[id]=get({action:'image',id:id}).then(function(j){
-    imgCache[id]=URL.createObjectURL(b64Blob(j.data,j.mime));
-    delete imgLoading[id];return imgCache[id];
-  }).catch(function(e){delete imgLoading[id];throw e});
+  if (imgCache[id]) return Promise.resolve(imgCache[id]);
+  return auth({ action: 'image', id: id }).then(function(j){
+    imgCache[id] = URL.createObjectURL(b64Blob(j.data, j.mime));
+    return imgCache[id];
+  });
 }
 function chargeImages(root){
-  $$('.img[data-fid]',root).forEach(function(z){
-    if(z.dataset.ok)return;
-    var fid=z.dataset.fid;z.dataset.ok='1';
-    if(!fid){z.innerHTML='';return}
-    fetchImage(fid).then(function(u){
-      z.innerHTML='';var im=new Image();im.alt='';
-      im.onerror=function(){z.innerHTML=''};
-      im.src=u;z.appendChild(im);
-    }).catch(function(){z.innerHTML=''});
+  $$('.img[data-fid]', root).forEach(function(z){
+    if (z.dataset.ok) return;
+    z.dataset.ok = '1';
+    fetchImage(z.dataset.fid).then(function(u){
+      var im = new Image(); im.alt = ''; im.src = u; z.innerHTML = ''; z.appendChild(im);
+    }).catch(function(){ z.innerHTML = '' });
   });
 }
-function imgZone(id){return id?'<div class="img" data-fid="'+esc(id)+'"></div>':''}
-function zoneImage(im){
-  if(!im||!im.id)return im?'<p class="msg">Image introuvable : '+esc(im.name)+'</p>':'';
-  return '<div class="img" data-fid="'+esc(im.id)+'"></div>';
+function chargeSons(ids){
+  var todo = ids.filter(function(x, i){ return x && ids.indexOf(x) === i && !sonCache[x] }).slice(0, 25);
+  if (!todo.length) return Promise.resolve();
+  return auth({ action: 'sons', ids: todo }).then(function(j){
+    (j.sons || []).forEach(function(s){ sonCache[s.id] = URL.createObjectURL(b64Blob(s.data, s.mime)) });
+  });
 }
-
-/* ---------- État de l'étudiant et sauvegarde ---------- */
-// cartes : clé de carte -> [boîte 0-6, jour de la prochaine révision]
-// lecons : id de leçon -> nombre d'étoiles (1 à 3)
-function vide(){return {cartes:{},lecons:{},envois:{},audio:{},xp:0,xpJ:{j:0,n:0},serie:{n:0,j:0},onglet:'1',maj:0}}
-var tSync=null;
-function setEtat(txt,cl){var e=$('#etat');if(e){e.textContent=txt;e.className='etat '+(cl||'')}}
-function sauve(){
-  S.maj=Date.now();
-  setEtat('Enregistrement…','');
-  clearTimeout(tSync);tSync=setTimeout(syncMaintenant,1200);
+function precharge(cartes){
+  chargeSons(cartes.map(function(c){ return c.son }).filter(Boolean)).catch(function(){});
+  cartes.forEach(function(c){ if (c.img) fetchImage(c.img).catch(function(){}) });
 }
-function syncMaintenant(){
-  return postEtu({action:'sauve',nom:USER.nom,prenom:USER.prenom,etat:S})
-    .then(function(){setEtat('✔ Enregistré','ok')})
-    .catch(function(){setEtat('⚠ Non enregistré — nouvelle tentative…','err');clearTimeout(tSync);tSync=setTimeout(syncMaintenant,15000)});
+function pastille(txt, cle){
+  var k = String(cle).split('/').map(slug).join('/'), id = SONS[k];
+  if (!id) return '<button type="button" class="son" disabled title="Son pas encore disponible">' + txt + '</button>';
+  return '<button type="button" class="son" data-a="son" data-son="' + esc(id) + '">' + txt + ' 🔊</button>';
 }
-function serieActuelle(){return S.serie.j>=auj()-1?S.serie.n:0}
-function xpJour(){return S.xpJ.j===auj()?S.xpJ.n:0}
-function ajouteXp(x){
-  var j=auj();
-  if(S.xpJ.j!==j)S.xpJ={j:j,n:0};
-  S.xpJ.n+=x;S.xp+=x;
-  if(S.serie.j!==j)S.serie={n:(S.serie.j===j-1?S.serie.n+1:1),j:j};
+function btnSon(id, label){
+  return '<button type="button" class="son" data-a="son" data-son="' + esc(id) + '">🔊 ' + esc(label || 'Écouter') + '</button>';
 }
-function majEntete(){
-  var a=$('#hSerie');if(!a)return;
-  a.textContent='🔥 '+serieActuelle();
-  $('#hXp').textContent='⭐ '+S.xp;
-  var x=xpJour();
-  $('#hObj').style.width=Math.min(100,100*x/OBJECTIF)+'%';
-  $('#hObjT').textContent=x>=OBJECTIF?'Objectif du jour atteint 🎉':'Objectif du jour : '+x+' / '+OBJECTIF;
+function jouerSon(b){
+  var id = b.dataset.son; if (!id) return;
+  if (AU_EN_COURS) AU_EN_COURS.pause();
+  b.classList.add('charge');
+  chargeSons([id]).then(function(){
+    b.classList.remove('charge');
+    if (!sonCache[id]) { b.classList.add('indispo'); return }
+    AU_EN_COURS = new Audio(sonCache[id]);
+    AU_EN_COURS.play().catch(function(){});
+  }).catch(function(){ b.classList.remove('charge'); b.classList.add('indispo') });
 }
-
-/* ---------- Écran de connexion ---------- */
-function champ(id,lib,type,ac){return '<label>'+lib+'<input id="'+id+'" type="'+(type||'text')+'" autocomplete="'+(ac||'off')+'"'+(type==='password'?' maxlength="30"':'')+'></label>'}
-function ecranConnexion(msg,pre){
-  pre=pre||{};var neuf=!!pre.nouveau;PROF=null;
-  fermeRunner();fermeFeuille();
+document.addEventListener('toggle', function(ev){
+  var d = ev.target;
+  if (!d || !d.matches || !d.open || !d.matches('details.fiche')) return;
+  var ids = $$('[data-son]', d).map(function(x){ return x.dataset.son });
+  if (ids.length) chargeSons(ids).catch(function(){});
+}, true);
+ 
+/* ==================== CONNEXION ==================== */
+function champ(id, lib, type, ac, val){
+  return '<label>' + lib + '<input id="' + id + '" type="' + (type || 'text') + '" autocomplete="' + (ac || 'off') + '" value="' + esc(val || '') + '"' +
+    (type === 'password' ? ' maxlength="30"' : '') + '></label>';
+}
+function ecranConnexion(msg, pre){
+  pre = pre || {};
+  var neuf = !!pre.neuf, memo = pre.memo !== false;
+  USER = null; S = null;
+  fermeRunner(); fermeFeuille();
   document.body.classList.add('sansnav');
-  $('#app').innerHTML='<div class="login">'+MARQUE+'<h1>'+esc(TITRE)+'</h1>'+
-    '<p>'+(neuf?'<b>Première connexion</b> : saisissez le code de classe, puis choisissez votre mot de passe personnel.':'Entrez votre nom, votre prénom et votre mot de passe.')+'</p>'+
-    champ('lNom','Nom','text','family-name')+champ('lPrenom','Prénom','text','given-name')+
-    (neuf?champ('lClasse','Code de classe')+champ('lPin','Nouveau mot de passe (4 caractères minimum)','password','new-password')+champ('lPin2','Confirmez le mot de passe','password','new-password')
-         :champ('lPin','Mot de passe','password','current-password'))+
-    '<button type="button" class="primaire" id="lBtn">'+(neuf?'Créer mon accès':'Entrer')+'</button><p class="msg" id="lMsg">'+esc(msg||'')+'</p>'+
-    '<div><button type="button" class="lien" id="lBascule">'+(neuf?'← J\'ai déjà un mot de passe':'Première connexion ? Cliquez ici')+'</button></div>'+
-    '<div><button type="button" class="lien" id="lProf">🔒 Espace enseignant formateur</button></div>'+
-    '<p class="msg">Usage réservé aux étudiants inscrits. Reproduction et partage interdits.</p></div>'+PIED;
-  $('#lNom').value=pre.nom||'';$('#lPrenom').value=pre.prenom||'';
-  function saisi(){return {nom:$('#lNom').value.trim(),prenom:$('#lPrenom').value.trim()}}
+  $('#app').innerHTML = '<div class="login"><div class="marque" style="color:var(--or);margin-bottom:8px">Piirou</div><h1>' + TITRE + '</h1>' +
+    '<p class="msg">' + (neuf ? '<b>Première connexion</b> : saisissez le code de classe, puis choisissez votre mot de passe.' : 'Entrez votre nom, votre prénom et votre mot de passe.') + '</p>' +
+    champ('lNom', 'Nom', 'text', 'family-name', pre.nom) +
+    champ('lPrenom', 'Prénom', 'text', 'given-name', pre.prenom) +
+    (neuf ? champ('lClasse', 'Code de classe') + champ('lPin', 'Mot de passe (4 caractères minimum)', 'password', 'new-password') + champ('lPin2', 'Confirmez le mot de passe', 'password', 'new-password')
+          : champ('lPin', 'Mot de passe', 'password', 'current-password')) +
+    '<label class="memo"><input type="checkbox" id="lMemo"' + (memo ? ' checked' : '') + '> Se souvenir de moi sur cet appareil (30 jours)</label>' +
+    '<button type="button" class="primaire" id="lBtn">' + (neuf ? 'Créer mon accès' : 'Entrer') + '</button>' +
+    '<p class="msg" id="lMsg" style="color:var(--err);min-height:1.2em">' + esc(msg || '') + '</p>' +
+    '<button type="button" class="lien" id="lBascule">' + (neuf ? '← J\'ai déjà un mot de passe' : 'Première connexion ? Cliquez ici') + '</button>' +
+    '<div><button type="button" class="lien" id="lProf">🔒 Espace enseignant formateur</button></div></div>' + PIED;
+ 
+  function msgErr(t){ $('#lMsg').textContent = t }
   function valide(){
-    var u=saisi();u.pin=$('#lPin').value.trim();
-    if(!u.nom||!u.prenom){$('#lMsg').textContent='Veuillez remplir le nom et le prénom.';return}
-    if(u.pin.length<4){$('#lMsg').textContent='Le mot de passe doit contenir au moins 4 caractères.';return}
-    var classe='';
-    if(neuf){
-      classe=$('#lClasse').value.trim();
-      if(!classe){$('#lMsg').textContent='Saisissez le code de classe.';return}
-      if(u.pin!==$('#lPin2').value.trim()){$('#lMsg').textContent='Les deux mots de passe ne correspondent pas.';return}
+    var u = { nom: $('#lNom').value.trim(), prenom: $('#lPrenom').value.trim(), pin: $('#lPin').value.trim() };
+    if (!u.nom || !u.prenom) return msgErr('Veuillez remplir le nom et le prénom.');
+    if (u.pin.length < 4) return msgErr('Le mot de passe doit contenir au moins 4 caractères.');
+    var classe = '';
+    if (neuf) {
+      classe = $('#lClasse').value.trim();
+      if (!classe) return msgErr('Saisissez le code de classe.');
+      if (u.pin !== $('#lPin2').value.trim()) return msgErr('Les deux mots de passe ne correspondent pas.');
     }
-    connecte(u,neuf,classe);
+    connecte(u, neuf, classe, $('#lMemo').checked);
   }
-  $('#lBtn').addEventListener('click',valide);
-  $$('.login input').forEach(function(i){i.addEventListener('keydown',function(ev){if(ev.key==='Enter')valide()})});
-  $('#lBascule').onclick=function(){var u=saisi();u.nouveau=!neuf;ecranConnexion('',u)};
-  $('#lProf').onclick=ecranProf;
+  $('#lBtn').onclick = valide;
+  $$('.login input').forEach(function(i){ i.addEventListener('keydown', function(e){ if (e.key === 'Enter') valide() }) });
+  $('#lBascule').onclick = function(){
+    ecranConnexion('', { nom: $('#lNom').value.trim(), prenom: $('#lPrenom').value.trim(), neuf: !neuf, memo: $('#lMemo').checked });
+  };
+  $('#lProf').onclick = ecranProf;
 }
-function prepareContenu(c){
-  LECONS={1:[],2:[]};ALL=[];
-  [1,2].forEach(function(n){
-    var o=(c.niveaux&&c.niveaux[n])||{consigne:'',textes:[]};
-    CONS[n]=o.consigne||'';
-    (o.textes||[]).forEach(function(t,i){
-      var l={id:t.id,niv:n,num:i+1,titre:t.titre,texte:t.texte||'',cartes:[]};
-      (t.cartes||[]).forEach(function(k){
-        var cc={r:k.r,v:k.v,img:k.img||'',son:k.son||'',type:k.type||'',niv:n,lec:t.id,k:t.id+':'+h36(k.r+'|'+k.v)};
-        l.cartes.push(cc);ALL.push(cc);
+ 
+function connecte(u, neuf, classe, memo){
+  $('#lBtn').disabled = true;
+  $('#lMsg').textContent = 'Connexion…';
+  USER = { nom: u.nom, prenom: u.prenom, pin: u.pin, token: null };
+  MEMO = memo;
+  appel({ action: 'connexion', nom: u.nom, prenom: u.prenom, pin: u.pin, creer: !!neuf, codeClasse: classe, memoriser: memo })
+    .then(function(j){
+      if (j.nouveau) {
+        USER = null;
+        ecranConnexion('Aucun accès pour ce nom : choisissez « Première connexion ».', { nom: u.nom, prenom: u.prenom, neuf: true, memo: memo });
+        return;
+      }
+      USER.token = j.token || null;
+      enregistreLocal();
+      ouvre(j);
+    })
+    .catch(function(e){
+      ecranConnexion('⚠ ' + e.message, { nom: u.nom, prenom: u.prenom, neuf: neuf, memo: memo });
+    });
+}
+ 
+// Reconnexion automatique avec le jeton enregistré
+function reprise(){
+  var m = memoLocal();
+  if (!m || !m.token) return ecranConnexion();
+  USER = { nom: m.nom, prenom: m.prenom, token: m.token, pin: null };
+  MEMO = true;
+  $('#app').innerHTML = '<div class="login"><p class="msg">Reconnexion…</p></div>';
+  appel({ action: 'session', nom: m.nom, prenom: m.prenom, token: m.token })
+    .then(ouvre)
+    .catch(function(){
+      try { localStorage.removeItem(CLE_LS) } catch (e) {}
+      USER = null;
+      ecranConnexion('Votre session a expiré : reconnectez-vous.', { nom: m.nom, prenom: m.prenom });
+    });
+}
+ 
+function deconnexion(){
+  if (USER && USER.token) appel({ action: 'deconnexion', token: USER.token }).catch(function(){});
+  try { localStorage.removeItem(CLE_LS) } catch (e) {}
+  ecranConnexion();
+}
+ 
+/* ==================== DONNÉES ET PROGRESSION ==================== */
+function vide(){ return { cartes: {}, lecons: {}, xp: 0, xpJ: { j: 0, n: 0 }, serie: { n: 0, j: 0 }, onglet: '1', maj: 0 } }
+ 
+function prepare(c){
+  CONTENU_LECONS = { 1: [], 2: [] }; ALL = []; CONS = { 1: '', 2: '', R: '' }; MANQUANTS = [];
+  [1, 2].forEach(function(n){
+    var o = (c.niveaux && c.niveaux[n]) || {};
+    if (o.manquant) MANQUANTS.push(o.manquant);
+    CONS[n] = o.consigne || '';
+    (o.textes || []).forEach(function(t){
+      var l = { id: t.id, niv: n, titre: t.titre, texte: t.texte || '', cartes: [] };
+      (t.cartes || []).forEach(function(k){
+        var cc = { a: k.a, t: k.t, type: k.type || 'lecture', img: k.img || '', son: k.son || '', niv: n, lec: t.id,
+          k: t.id + ':' + h36(k.a + '|' + k.t) };
+        l.cartes.push(cc); ALL.push(cc);
       });
-      if(l.cartes.length)LECONS[n].push(l);
+      if (l.cartes.length) CONTENU_LECONS[n].push(l);
     });
   });
-  RAPPELS=(c.rappels&&c.rappels.textes)||[];
-  SONS=(c.rappels&&c.rappels.sons)||{};
-  CONS.R=(c.rappels&&c.rappels.consigne)||'';
+  var r = c.rappels || {};
+  RAPPELS = r.textes || [];
+  SONS = r.sons || {};
+  CONS.R = r.consigne || '';
 }
-function connecte(u,creer,classe){
-  USER=u;S=vide();NOTES_ETU=null;
-  $('#lBtn').disabled=true;
-  $('#lMsg').textContent='Chargement depuis Google Drive…';
-  post({action:'init',nom:u.nom,prenom:u.prenom,pin:u.pin,creer:!!creer,codeClasse:classe||''}).then(function(j){
-    if(j.nouveau){ecranConnexion('',{nom:u.nom,prenom:u.prenom,nouveau:true});return}
-    S=Object.assign(vide(),j.etat||{});
-    S.cartes=S.cartes||{};S.lecons=S.lecons||{};S.envois=S.envois||{};
-    S.xpJ=S.xpJ||{j:0,n:0};S.serie=S.serie||{n:0,j:0};
-    NOTES_ETU=j.notes||null;
-    prepareContenu(j.contenu||{});
-    demarre();
-  }).catch(function(e){ecranConnexion('⚠ '+e.message,{nom:u.nom,prenom:u.prenom,nouveau:creer})});
-}
-// Retire de la progression les cartes qui n'existent plus dans le Drive
+ 
+// Retire de la progression les cartes qui n'existent plus
 function prune(){
-  if(!ALL.length)return;
-  var ok={};ALL.forEach(function(c){ok[c.k]=1});
-  Object.keys(S.cartes).forEach(function(k){if(!ok[k])delete S.cartes[k]});
+  var ok = {}; ALL.forEach(function(c){ ok[c.k] = 1 });
+  Object.keys(S.cartes).forEach(function(k){ if (!ok[k]) delete S.cartes[k] });
 }
-
-/* ---------- Interface principale ---------- */
-function demarre(){
+ 
+function ouvre(j){
+  S = Object.assign(vide(), j.etat || {});
+  S.cartes = S.cartes || {}; S.lecons = S.lecons || {};
+  S.xpJ = S.xpJ || { j: 0, n: 0 }; S.serie = S.serie || { n: 0, j: 0 };
+  NOTES = j.notes || null;
+  prepare(j.contenu || {});
   prune();
+  demarre();
+}
+ 
+var tSync = null;
+function sauve(){
+  setEtat('Enregistrement…', '');
+  clearTimeout(tSync);
+  tSync = setTimeout(synchro, 1200);
+}
+function synchro(){
+  if (!USER || !S) return Promise.resolve();
+  return auth({ action: 'sauve', etat: S })
+    .then(function(){ setEtat('✔ Enregistré', 'ok') })
+    .catch(function(){ setEtat('⚠ Non enregistré, nouvel essai…', 'err'); clearTimeout(tSync); tSync = setTimeout(synchro, 15000) });
+}
+function serieActuelle(){ return S.serie.j >= auj() - 1 ? S.serie.n : 0 }
+function xpJour(){ return S.xpJ.j === auj() ? S.xpJ.n : 0 }
+function ajouteXp(x){
+  var j = auj();
+  if (S.xpJ.j !== j) S.xpJ = { j: j, n: 0 };
+  S.xpJ.n += x; S.xp += x;
+  if (S.serie.j !== j) S.serie = { n: (S.serie.j === j - 1 ? S.serie.n + 1 : 1), j: j };
+}
+function majEntete(){
+  var a = $('#hSerie'); if (!a) return;
+  a.textContent = '🔥 ' + serieActuelle();
+  $('#hXp').textContent = '⭐ ' + S.xp;
+  var x = xpJour();
+  $('#hObj').style.width = Math.min(100, 100 * x / OBJECTIF) + '%';
+  $('#hObjT').textContent = x >= OBJECTIF ? 'Objectif du jour atteint 🎉' : 'Objectif du jour : ' + x + ' / ' + OBJECTIF;
+}
+function noteCarte(c, ok){
+  var e = S.cartes[c.k] || [0, 0], b = e[0];
+  var nb = ok ? Math.min(Math.max(b, 1) + 1, 6) : 1;
+  S.cartes[c.k] = [nb, auj() + INTERV[nb]];
+}
+function cartesDues(){
+  var j = auj();
+  return ALL.filter(function(c){ var e = S.cartes[c.k]; return e && e[1] <= j })
+    .sort(function(a, b){ return S.cartes[a.k][1] - S.cartes[b.k][1] });
+}
+ 
+/* ==================== INTERFACE PRINCIPALE ==================== */
+function demarre(){
   document.body.classList.remove('sansnav');
-  var h='<header><div class="entete"><div>'+MARQUE+'</div>'+
-    '<div class="stats"><span id="hSerie" title="Jours consécutifs">🔥 0</span><span id="hXp" title="Points">⭐ 0</span><button class="lien" data-a="menu" aria-label="Menu">☰</button></div></div>'+
-    '<div class="objectif"><div class="barre"><i id="hObj"></i></div><span id="hObjT" class="msg"></span><span id="etat" class="etat"></span></div>'+
-    '<div class="menu" id="menu" hidden><b>'+esc(USER.prenom+' '+USER.nom)+'</b>'+
-    '<a href="#" data-a="chgmdp">Changer mon mot de passe</a><a href="#" data-a="chg">Changer d\'étudiant</a></div></header>';
-  if(NOTES_ETU)h+=bandeauNote();
-  h+='<main id="vue"></main>';
-  h+='<nav class="bas">'+
-    '<button data-onglet="1"><span class="ic">📘</span>'+esc(NOMS[1])+'</button>'+
-    '<button data-onglet="2"><span class="ic">📗</span>'+esc(NOMS[2])+'</button>'+
-    '<button data-onglet="R"><span class="ic">🔁</span>'+esc(NOM_RAPPEL)+'<span class="pastille" id="pastR" hidden></span></button></nav>';
-  $('#app').innerHTML=h;
+  $('#app').innerHTML =
+    '<header><div class="entete"><div class="marque">Piirou</div>' +
+    '<div class="stats"><span id="hSerie">🔥 0</span><span id="hXp">⭐ 0</span><button data-a="menu" aria-label="Menu">☰</button></div></div>' +
+    '<div class="objectif"><div class="barre"><i id="hObj"></i></div><span id="hObjT" class="etat"></span><span id="etat" class="etat"></span></div>' +
+    '<div class="menu" id="menu" hidden><b>' + esc(USER.prenom + ' ' + USER.nom) + '</b>' +
+    '<button class="lien" data-a="mdp">Changer mon mot de passe</button>' +
+    '<button class="lien" data-a="deco">Se déconnecter</button></div></header>' +
+    (NOTES ? bandeauNote() : '') +
+    '<main id="vue"></main>' +
+    '<nav class="bas">' +
+    '<button data-onglet="1"><span class="ic">📘</span>' + LIBELLE[1] + '</button>' +
+    '<button data-onglet="2"><span class="ic">📗</span>' + LIBELLE[2] + '</button>' +
+    '<button data-onglet="R"><span class="ic">🔁</span>' + NOM_RAPPEL + '<span class="pastille" id="pastR" hidden></span></button></nav>';
   majEntete();
-  montreOnglet(S.onglet==='2'||S.onglet==='R'?S.onglet:'1');
-  setEtat('✔ Progression chargée','ok');
+  montreOnglet(S.onglet === '2' || S.onglet === 'R' ? S.onglet : '1');
+  setEtat('✔ Progression chargée', 'ok');
 }
 function bandeauNote(){
-  var n=NOTES_ETU,h='<div class="consigne" style="margin:10px 14px"><b>Vos notes :</b> ';
-  h+=esc(NOMS[1])+' : '+((n.n1===''||n.n1==null)?'—':esc(n.n1)+'/20')+' · '+esc(NOMS[2])+' : '+((n.n2===''||n.n2==null)?'—':esc(n.n2)+'/20');
-  if(n.comm)h+='<br><b>Commentaire :</b> '+esc(n.comm);
-  return h+'</div>';
+  var n = NOTES, h = '<div class="consigne" style="margin:10px 14px"><b>Vos notes :</b> ';
+  h += LIBELLE[1] + ' : ' + ((n.n1 === '' || n.n1 == null) ? '—' : esc(n.n1) + '/20') + ' · ' +
+       LIBELLE[2] + ' : ' + ((n.n2 === '' || n.n2 == null) ? '—' : esc(n.n2) + '/20');
+  if (n.comm) h += '<br><b>Commentaire :</b> ' + esc(n.comm);
+  return h + '</div>';
 }
 function montreOnglet(id){
-  S.onglet=String(id);
-  if(sonAudio)sonAudio.pause();
-  $$('nav.bas button').forEach(function(b){b.classList.toggle('actif',b.dataset.onglet===S.onglet)});
-  var v=$('#vue');if(!v)return;
-  v.innerHTML=(S.onglet==='R'?vueRappel():vueNiveau(+S.onglet))+PIED;
+  S.onglet = String(id);
+  if (AU_EN_COURS) AU_EN_COURS.pause();
+  $$('nav.bas button').forEach(function(b){ b.classList.toggle('actif', b.dataset.onglet === S.onglet) });
+  var v = $('#vue'); if (!v) return;
+  v.innerHTML = (S.onglet === 'R' ? vueRappel() : vueNiveau(+S.onglet)) + PIED;
   chargeImages(v);
-  var d=cartesDues().length,p=$('#pastR');
-  if(p){p.hidden=!d;p.textContent=d>99?'99+':d}
+  var d = cartesDues().length, p = $('#pastR');
+  if (p) { p.hidden = !d; p.textContent = d > 99 ? '99+' : d }
   majEntete();
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
 }
-function etoiles(n){var h='';for(var i=1;i<=3;i++)h+=i<=n?'★':'<span class="vide">★</span>';return h}
-
-/* ---------- Niveaux : chemin de leçons ---------- */
-function ouverte(n,i){return !PARCOURS||i===0||S.lecons[LECONS[n][i-1].id]!==undefined}
+ 
+/* ---------- Niveaux : liste des leçons ---------- */
+function ouverte(n, i){ return i === 0 || S.lecons[CONTENU_LECONS[n][i - 1].id] !== undefined }
 function vueNiveau(n){
-  var L=LECONS[n],faits=L.filter(function(l){return S.lecons[l.id]!==undefined}).length;
-  var h='<div class="titreNiv"><h2>'+esc(NOMS[n])+'</h2><div class="msg">'+esc(SOUS[n])+'</div></div>';
-  if(CONS[n])h+='<div class="consigne">'+riche(CONS[n])+'</div>';
-  if(!L.length)return h+'<p>Aucune leçon pour le moment.</p>';
-  h+='<div class="prog">'+faits+' / '+L.length+' leçon(s) terminée(s)<div class="barre"><i style="width:'+(100*faits/L.length)+'%"></i></div></div>';
-  var cour=-1;
-  for(var k=0;k<L.length;k++){if(S.lecons[L[k].id]===undefined){cour=k;break}}
-  h+='<div class="chemin">';
-  L.forEach(function(l,i){
-    var st=S.lecons[l.id],fait=st!==undefined,ok=ouverte(n,i),cc=(i===cour&&ok);
-    var cls='noeud'+(fait?' fait':'')+(!ok?' verrou':'')+(cc?' courant':'');
-    var dx=[0,38,58,38,0,-38,-58,-38][i%8];
-    h+='<div class="'+cls+'" style="--dx:'+dx+'px">'+(cc?'<div class="bulle">COMMENCER</div>':'')+
-      '<button class="rond" data-a="lecon" data-n="'+n+'" data-i="'+i+'" aria-label="'+esc(l.titre)+'">'+(!ok?'🔒':(fait?'★':(i+1)))+'</button>'+
-      (fait?'<div class="etoiles">'+etoiles(st)+'</div>':'')+
-      '<div class="nom">'+esc(l.titre)+'</div></div>';
-  });
-  return h+'</div>';
-}
-function ouvreLecon(n,i){
-  var l=LECONS[n][i];
-  if(!ouverte(n,i)){toast('🔒 Terminez d\'abord la leçon précédente.');return}
-  var st=S.lecons[l.id],env=S.envois[l.id];
-  var h='<div class="fond" data-a="ferme-feuille"></div><div class="boite"><h3>'+esc(l.titre)+'</h3>'+
-    '<div class="msg">'+l.cartes.length+' carte(s)'+(st!==undefined?' · '+st+' ★ sur 3':'')+(env&&n===2?' · 🎙 envoyé le '+dateCourte(env.date):'')+'</div>';
-  if(l.texte)h+='<div class="consigne">'+riche(l.texte)+'</div>';
-  h+='<div class="puces">'+l.cartes.slice(0,8).map(function(c){return '<span>'+esc(c.r)+'</span>'}).join('')+(l.cartes.length>8?'<span>…</span>':'')+'</div>'+
-    '<button class="grosbtn" data-a="demarre-lecon" data-n="'+n+'" data-i="'+i+'">'+(st!==undefined?'Refaire la leçon':'Commencer')+'</button>'+
-    '<p class="centre"><button class="lien" data-a="ferme-feuille">Fermer</button></p></div>';
-  var f=$('#feuille');f.innerHTML=h;f.hidden=false;
-}
-function fermeFeuille(){var f=$('#feuille');if(f){f.hidden=true;f.innerHTML=''}}
-
-/* ---------- Rappel : révision espacée et fiches ---------- */
-function cartesDues(){
-  var j=auj();
-  return ALL.filter(function(c){var e=S&&S.cartes[c.k];return e&&e[1]<=j})
-    .sort(function(a,b){return S.cartes[a.k][1]-S.cartes[b.k][1]});
-}
-function vueRappel(){
-  var dues=cartesDues(),vues=ALL.filter(function(c){return S.cartes[c.k]});
-  var maitr=vues.filter(function(c){return S.cartes[c.k][0]>=5}).length;
-  var cpt=[0,0,0,0,0,0,0];vues.forEach(function(c){cpt[S.cartes[c.k][0]]++});
-  var max=Math.max(1,Math.max.apply(null,cpt.slice(1)));
-  var h='<div class="titreNiv"><h2>'+esc(NOM_RAPPEL)+'</h2><div class="msg">Révisez vos cartes au bon moment : plus vous les réussissez, plus elles reviennent tard.</div></div>';
-  h+='<div class="card"><h3>Révision du jour</h3>';
-  if(!vues.length)h+='<p>Terminez une première leçon : ses cartes viendront ici.</p>';
-  else{
-    h+='<div class="grille3"><div><b>'+dues.length+'</b>à réviser</div><div><b>'+vues.length+'</b>cartes vues</div><div><b>'+maitr+'</b>maîtrisées</div></div>';
-    h+='<div class="boites">';
-    for(var b=1;b<=6;b++)h+='<div class="bt'+(b>=5?' m':'')+'"><i style="height:'+Math.round(100*cpt[b]/max*0.7)+'%"></i><span>'+cpt[b]+'</span><span>B'+b+'</span></div>';
-    h+='</div><div class="msg centre">Boîtes 1 à 6 · 5 et 6 = maîtrisées</div>';
-    h+='<div style="margin-top:12px">'+(dues.length?'<button class="grosbtn" data-a="reviser">Réviser '+Math.min(dues.length,15)+' carte(s)</button>':
-      '<p class="centre"><b>Rien à réviser aujourd\'hui 🎉</b></p>')+'</div>'+
-      '<p class="centre"><button class="lien" data-a="reviser-libre">S\'entraîner quand même (10 cartes au hasard)</button></p>';
-  }
-  h+='</div>';
-  h+='<h3 style="margin:18px 0 8px;font-family:Georgia,serif;color:var(--bleu)">Fiches de langue</h3>';
-  if(CONS.R)h+='<div class="consigne">'+riche(CONS.R)+'</div>';
-  if(!RAPPELS.length)h+='<p class="msg">Aucune fiche pour le moment.</p>';
-  RAPPELS.forEach(function(r){
-    h+='<details class="fiche"><summary>'+esc(r.titre)+'</summary>'+zoneImage(r.image)+(r.texte?'<div class="txt">'+riche(r.texte)+'</div>':'')+'</details>';
+  var L = CONTENU_LECONS[n], faits = L.filter(function(l){ return S.lecons[l.id] !== undefined }).length;
+  var h = '<h2 style="margin:6px 0 2px">' + LIBELLE[n] + '</h2>';
+  if (CONS[n]) h += '<div class="consigne">' + riche(CONS[n]) + '</div>';
+  if (MANQUANTS.indexOf('Niveau ' + n) > -1)
+    return h + '<p class="msg">Dossier « Niveau ' + n + ' » introuvable dans Drive.</p>';
+  if (!L.length) return h + '<p>Aucune leçon pour le moment.</p>';
+  h += '<div class="prog">' + faits + ' / ' + L.length + ' leçon(s) terminée(s)<div class="barre"><i style="width:' + (100 * faits / L.length) + '%"></i></div></div>';
+  L.forEach(function(l, i){
+    var st = S.lecons[l.id], fait = st !== undefined, ok = ouverte(n, i);
+    h += '<button class="lecon' + (fait ? ' fait' : '') + (ok ? '' : ' verrou') + '" data-a="lecon" data-n="' + n + '" data-i="' + i + '">' +
+      '<span class="num">' + (!ok ? '🔒' : (fait ? '★' : (i + 1))) + '</span>' +
+      '<span class="titre">' + esc(l.titre) + '<br><span class="msg">' + l.cartes.length + ' carte(s)</span></span>' +
+      (fait ? etoiles(st) : '') + '</button>';
   });
   return h;
 }
-
-/* ---------- Séance d'exercices (leçon ou révision) ---------- */
-var RUN=null;
-var ORAL={mr:null,blob:null,url:'',type:'',t0:0,timer:0};
-var CARS=['ā','ē','ī','ō','ū','â','ê','î','ô','û','à','è','ì','ò','ù','ʻ'];
-
+function ouvreLecon(n, i){
+  var l = CONTENU_LECONS[n][i];
+  if (!ouverte(n, i)) return toast('🔒 Terminez d\'abord la leçon précédente.');
+  var st = S.lecons[l.id];
+  $('#feuille').innerHTML = '<div class="fond" data-a="ferme-feuille"></div><div class="boite">' +
+    '<h3>' + esc(l.titre) + '</h3><div class="msg">' + l.cartes.length + ' carte(s)</div>' +
+    (st !== undefined ? '<div>' + etoiles(st) + '</div>' : '') +
+    (l.texte ? '<div class="consigne">' + riche(l.texte) + '</div>' : '') +
+    '<div class="puces">' + l.cartes.slice(0, 8).map(function(c){ return '<span>' + esc(c.a) + '</span>' }).join('') + '</div>' +
+    '<button class="grosbtn" data-a="demarre-lecon" data-n="' + n + '" data-i="' + i + '">' + (st !== undefined ? 'Refaire la leçon' : 'Commencer') + '</button>' +
+    '<p class="centre"><button class="lien" data-a="ferme-feuille">Fermer</button></p></div>';
+  $('#feuille').hidden = false;
+}
+function fermeFeuille(){ var f = $('#feuille'); if (f) { f.hidden = true; f.innerHTML = '' } }
+ 
+/* ---------- Rappels ---------- */
+function vueRappel(){
+  var dues = cartesDues(), vues = ALL.filter(function(c){ return S.cartes[c.k] });
+  var maitr = vues.filter(function(c){ return S.cartes[c.k][0] >= 5 }).length;
+  var cpt = [0,0,0,0,0,0,0]; vues.forEach(function(c){ cpt[S.cartes[c.k][0]]++ });
+  var max = Math.max(1, Math.max.apply(null, cpt.slice(1)));
+  var h = '<h2 style="margin:6px 0 2px">' + NOM_RAPPEL + '</h2><div class="msg">Révisez au bon moment : plus vous réussissez, plus les cartes reviennent tard.</div>';
+  h += '<div class="card"><h3>Révision du jour</h3>';
+  if (!vues.length) h += '<p>Terminez une première leçon : ses cartes apparaîtront ici.</p>';
+  else {
+    h += '<div class="grille3"><div><b>' + dues.length + '</b>à réviser</div><div><b>' + vues.length + '</b>cartes vues</div><div><b>' + maitr + '</b>maîtrisées</div></div>';
+    h += '<div class="boites">';
+    for (var b = 1; b <= 6; b++) h += '<div class="bt' + (b >= 5 ? ' m' : '') + '"><i style="height:' + Math.round(100 * cpt[b] / max * 0.7) + '%"></i><span>' + cpt[b] + '</span><span>B' + b + '</span></div>';
+    h += '</div><div class="msg centre">Boîtes 1 à 6 · 5 et 6 = maîtrisées</div>';
+    h += '<div style="margin-top:12px">' + (dues.length
+      ? '<button class="grosbtn" data-a="reviser">Réviser ' + Math.min(dues.length, 15) + ' carte(s)</button>'
+      : '<p class="centre"><b>Rien à réviser aujourd\'hui 🎉</b></p>') + '</div>';
+    h += '<p class="centre"><button class="lien" data-a="reviser-libre">S\'entraîner quand même (10 cartes au hasard)</button></p>';
+  }
+  h += '</div><h3 style="margin:18px 0 8px">Fiches de langue</h3>';
+  if (CONS.R) h += '<div class="consigne">' + riche(CONS.R) + '</div>';
+  if (!RAPPELS.length) h += '<p class="msg">Aucune fiche pour le moment.</p>';
+  RAPPELS.forEach(function(r){
+    h += '<details class="fiche"><summary>' + esc(r.titre) + '</summary>' +
+      (r.image && r.image.id ? '<div class="img" data-fid="' + esc(r.image.id) + '"></div>' : '') +
+      (r.texte ? '<div class="txt">' + riche(r.texte) + '</div>' : '') + '</details>';
+  });
+  return h;
+}
+ 
+/* ==================== EXERCICES ==================== */
+var RUN = null;
+var AUD = { mr: null, vad: null, timer: 0, src: null, t0: 0, parle: false };
+var ACTX = null;
+function ctx(){
+  if (!ACTX) { var A = window.AudioContext || window.webkitAudioContext; ACTX = new A() }
+  return ACTX;
+}
+ 
 function ouvreRunner(){
-  var r=$('#runner');
-  r.innerHTML='<div class="run-top"><button class="x" data-a="run-quitter" aria-label="Quitter">✕</button><div class="barre"><i id="rBarre"></i></div></div>'+
+  $('#runner').innerHTML = '<div class="run-top"><button class="x" data-a="quitte" aria-label="Quitter">✕</button><div class="barre"><i id="rBarre"></i></div></div>' +
     '<div class="run-corps" id="rCorps"></div><div class="run-bas" id="rBas"></div>';
-  r.className='ouvert';document.body.style.overflow='hidden';
+  $('#runner').className = 'ouvert';
+  document.body.style.overflow = 'hidden';
 }
 function fermeRunner(){
-  var r=$('#runner');if(!r)return;
-  if(ORAL.mr&&ORAL.mr.state!=='inactive')try{ORAL.mr.stop()}catch(x){}
-  if(AUD.mr&&AUD.mr.state!=='inactive')try{AUD.mr.stop()}catch(x){}
-  clearInterval(AUD.timer);
-  r.className='';r.innerHTML='';document.body.style.overflow='';RUN=null;
+  var r = $('#runner'); if (!r) return;
+  arreteEnregistrement();
+  clearInterval(AUD.timer); clearInterval(AUD.vad);
+  if (AUD.src) try { AUD.src.disconnect() } catch (e) {}
+  AUD.src = null; AUD.mr = null;
+  r.className = ''; r.innerHTML = '';
+  document.body.style.overflow = '';
+  RUN = null;
 }
-function precharge(cartes){
-  chargeSons(cartes.map(function(c){return c.son}).filter(Boolean)).catch(function(){});
-  cartes.forEach(function(c){if(c.img)fetchImage(c.img).catch(function(){})});
-}
-function typeQuiz(n,c){
-  if(n===2)return 'ecrit';
-  var autres=ALL.filter(function(x){return x.niv===c.niv&&x.v!==c.v});
-  if(!autres.length)return 'flip';
-  return (c.son&&Math.random()<0.5)?'ecoute':'qcm';
-}
-function lanceLecon(n,i){
-  var l=LECONS[n][i],cartes=l.cartes,files=[];
-  if(cartes.some(function(c){return !S.cartes[c.k]}))cartes.forEach(function(c){if(!estAudio(c))files.push({t:'dec',c:c})});
-  melange(cartes).forEach(function(c){files.push({t:estAudio(c)?'audio':typeQuiz(n,c),c:c})});
-  if(n===2)files.push({t:'oral'});
-  RUN={mode:'lecon',n:n,l:l,file:files,total:files.length,fait:0,nb:cartes.length,bons:0,err:0,vu:{}};
-  precharge(cartes);ouvreRunner();affiche();
+ 
+function lanceLecon(n, i){
+  var l = CONTENU_LECONS[n][i];
+  RUN = { mode: 'lecon', lecon: l, file: melange(l.cartes).map(function(c){ return { c: c } }),
+    total: l.cartes.length, fait: 0, nb: l.cartes.length, bons: 0, err: 0 };
+  precharge(l.cartes);
+  ouvreRunner();
+  prochaine();
 }
 function lanceRevision(libre){
-  var lot=libre?melange(ALL.filter(function(c){return S.cartes[c.k]})).slice(0,10):cartesDues().slice(0,15);
-  if(!lot.length){toast('Aucune carte à réviser pour le moment.');return}
-  var files=lot.map(function(c){return {t:c.niv===2?'ecrit':'flip',c:c}});
-  RUN={mode:'revision',n:0,file:files,total:files.length,fait:0,nb:lot.length,bons:0,err:0,vu:{}};
-  precharge(lot);ouvreRunner();affiche();
+  var lot = libre ? melange(ALL.filter(function(c){ return S.cartes[c.k] })).slice(0, 10) : cartesDues().slice(0, 15);
+  if (!lot.length) return toast('Aucune carte à réviser pour le moment.');
+  RUN = { mode: 'revision', lecon: null, file: lot.map(function(c){ return { c: c } }),
+    total: lot.length, fait: 0, nb: lot.length, bons: 0, err: 0 };
+  precharge(lot);
+  ouvreRunner();
+  prochaine();
 }
-// Boîtes de Leitner : seule la première tentative d'une carte dans la séance compte
-function noteCarte(c,ok){
-  if(RUN.vu[c.k])return;RUN.vu[c.k]=1;
-  var e=S.cartes[c.k]||[0,0],b=e[0];
-  var nb=ok?Math.min(Math.max(b,1)+1,6):1;
-  S.cartes[c.k]=[nb,auj()+INTERV[nb]];
-  if(ok)RUN.bons++;else RUN.err++;
+ 
+// Une carte : recto (consigne + enregistrement) puis verso (réponse, résultat)
+function prochaine(){
+  if (!RUN.file.length) return fin();
+  RUN.it = { c: RUN.file[0].c, tent: 0, blob: null, url: '', res: null, analyse: false, envoi: false, envoye: false, phase: 'recto' };
+  $('#rBarre').style.width = Math.round(100 * RUN.fait / RUN.total) + '%';
+  vueRecto();
 }
-function distracteurs(c,champ){
-  var vus={},pool=[];vus[c[champ]]=1;
-  melange(ALL.filter(function(x){return x.niv===c.niv})).concat(melange(ALL)).forEach(function(x){
-    var t=x[champ];if(t&&!vus[t]){vus[t]=1;pool.push(t)}
-  });
-  return melange(pool.slice(0,3).concat([c[champ]]));
-}
-function htmlFlip(c){
-  return '<div class="flip" data-a="flip"><div class="in"><div class="face recto">'+imgZone(c.img)+'<div class="mot">'+esc(c.r)+'</div>'+(c.son?btnSon(c.son):'')+
-    '<div class="msg">Touchez la carte pour la retourner</div></div><div class="face verso"><div class="mot">'+esc(c.v)+'</div></div></div></div>';
-}
-function barreCars(){
-  return '<div class="cars">'+CARS.map(function(x){return '<button type="button" data-a="car" data-c="'+x+'">'+x+'</button>'}).join('')+
-    '<button type="button" data-a="car-maj" title="Majuscules">Aa</button></div>';
-}
-function affiche(){
-  var it=RUN.file[0];
-  if(!it){fin();return}
-  RUN.it=it;RUN.sel=null;RUN.verifie=false;RUN.flipVu=false;
-  $('#rBarre').style.width=(RUN.total?Math.round(100*RUN.fait/RUN.total):0)+'%';
-  var c=it.c,corps='',bas='';
-  if(it.t==='qcm'||it.t==='ecoute'){
-    var ec=it.t==='ecoute',champ=ec?'r':'v';
-    RUN.opts=distracteurs(c,champ);RUN.bon=RUN.opts.indexOf(c[champ]);
-    corps='<p class="invite">'+(ec?'Écoutez, puis choisissez':'Que signifie ce mot ?')+'</p>'+
-      (ec?'<div class="centre">'+btnSon(c.son)+'</div>':imgZone(c.img)+'<div class="txt centre">'+esc(c.r)+(c.son?' '+btnSon(c.son):'')+'</div>')+
-      '<div class="choix">'+RUN.opts.map(function(o,i){return '<button type="button" data-a="choix" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div>';
-    bas='<button class="grosbtn" data-a="run-verif" disabled>Vérifier</button>';
-  }else if(it.t==='ecrit'){
-    corps='<p class="invite">Écrivez en reo</p>'+imgZone(c.img)+'<div class="txt centre">'+esc(c.v)+'</div>'+
-      '<input id="saisie" class="saisie" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Votre réponse">'+barreCars();
-    bas='<button class="grosbtn" data-a="run-verif" disabled>Vérifier</button>';
-  }else if(it.t==='dec'){
-    corps='<p class="invite">Nouvelle carte</p>'+htmlFlip(c);
-    bas='<button class="grosbtn" data-a="run-suite">Continuer</button>';
-  }else if(it.t==='flip'){
-    corps='<p class="invite">Vous souvenez-vous ?</p>'+htmlFlip(c);
-    bas='<p class="msg centre" style="margin:8px">Retournez la carte pour vérifier</p>';
-  }else if(it.t==='audio'){
-    clearInterval(AUD.timer);AUD={mr:null,blob:null,url:'',t0:0,timer:0};
-    RUN.aud={meilleur:null,dernier:0,corrige:false};
-    corps=htmlAudio(c);
-    bas='<button class="grosbtn" data-a="a-note" id="aNote" disabled>Valider mon enregistrement</button>';
-  }else if(it.t==='oral'){
-    ORAL={mr:null,blob:null,url:'',type:'',t0:0,timer:0};
-    var env=S.envois[RUN.l.id];
-    corps='<p class="invite">Lisez à voix haute</p><p class="msg">Lisez ces mots, enregistrez-vous et envoyez votre enregistrement à votre enseignant formateur (facultatif).</p>'+
-      '<div class="liste-mots">'+RUN.l.cartes.map(function(k){return '<div class="lg"><span><span class="mot2">'+esc(k.r)+'</span> <span class="msg">'+esc(k.v)+'</span></span>'+(k.son?btnSon(k.son):'')+'</div>'}).join('')+'</div>'+
-      '<div class="oral"><div class="ctl"><button data-a="o-rec" id="oRec">● Enregistrer</button><button data-a="o-stop" id="oStop" disabled>■ Arrêter</button><span class="timer" id="oTimer"></span></div>'+
-      '<audio controls hidden id="oAud"></audio>'+
-      '<div class="ctl"><button class="primaire" data-a="o-send" id="oSend" disabled>Envoyer à mon enseignant formateur</button><span class="msg" id="oMsg">'+(env?'✔ déjà envoyé le '+dateCourte(env.date):'')+'</span></div></div>';
-    bas='<button class="grosbtn" data-a="run-suite">Terminer</button>';
-  }
-  $('#rCorps').innerHTML=corps;$('#rBas').innerHTML=bas;$('#rCorps').scrollTop=0;
+ 
+function vueRecto(){
+  var c = RUN.it.c;
+  var invite = c.type === 'image' ? (c.t || 'Décrivez l\'image') : 'Dites en reo :';
+  $('#rCorps').innerHTML = '<p class="invite">' + esc(invite) + '</p>' +
+    (c.img ? '<div class="img" data-fid="' + esc(c.img) + '"></div>' : '') +
+    (c.type === 'image' ? '' : '<div class="txt centre" style="font-size:1.4rem">' + esc(c.t || '…') + '</div>') +
+    '<div class="enr" id="enr"></div>';
   chargeImages($('#rCorps'));
-  if(it.t==='ecoute'&&c.son){var bs=$('[data-a=son]',$('#rCorps'));if(bs)setTimeout(function(){jouerSon(bs)},250)}
-  if(it.t==='ecrit'){var sa=$('#saisie');if(sa)sa.focus()}
+  majRecto();
 }
-function suite(){
-  if(!RUN)return;
-  RUN.file.shift();RUN.fait++;
-  affiche();
+ 
+// Met à jour le bas du recto selon l'état (enregistrement, analyse, envoi, prêt pour le verso)
+function majRecto(){
+  if (!RUN || !RUN.it || RUN.it.phase === 'verso') return;
+  var it = RUN.it, enr = $('#enr'), bas = $('#rBas');
+  if (!enr) return;
+  if (AUD.mr && AUD.mr.state === 'recording') {
+    enr.innerHTML = '<div class="timer">● ' + fmt((Date.now() - AUD.t0) / 1000) + '</div><div class="msg">Parlez, l\'enregistrement s\'arrête après un silence.</div>';
+    bas.innerHTML = '<button class="grosbtn rouge" data-a="stop">■ Arrêter</button>';
+    return;
+  }
+  if (it.analyse || it.envoi) {
+    enr.innerHTML = '<div class="msg">' + (it.envoi ? 'Envoi de votre enregistrement…' : 'Analyse de votre enregistrement…') + '</div>';
+    bas.innerHTML = '<button class="grosbtn" disabled>' + (it.envoi ? 'Envoi en cours' : 'Analyse en cours') + '</button>';
+    return;
+  }
+  if (it.blob && (it.res || it.envoye)) {
+    enr.innerHTML = '<div class="msg">✔ Enregistrement prêt</div>';
+    bas.innerHTML = '<button class="grosbtn" data-a="verso">Retourner la carte</button>';
+    return;
+  }
+  enr.innerHTML = '<div class="msg">Appuyez, dites la réponse, puis arrêtez-vous.</div>';
+  bas.innerHTML = '<button class="grosbtn" data-a="rec">🎙 Appuyer et parler</button>';
 }
-function retourFb(etat,msg,detail,son){
-  return '<div class="retourfb '+etat+'"><b>'+msg+'</b>'+(detail?'<div>'+detail+'</div>':'')+(son?'<div>'+btnSon(son)+'</div>':'')+'</div>'+
-    '<button class="grosbtn '+(etat==='mauvais'?'rouge':'vert')+'" data-a="run-suite">Continuer</button>';
+ 
+function enregistre(){
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast('Votre navigateur ne permet pas l\'enregistrement.');
+  var c = ctx(); if (c.state === 'suspended') c.resume();
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+    var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'], mime = '';
+    for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break }
+    var mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream), chunks = [];
+    mr.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data) };
+    mr.onstop = function(){ finEnregistrement(stream, new Blob(chunks, { type: mr.mimeType || mime || 'audio/webm' })) };
+    mr.start();
+    AUD.mr = mr; AUD.t0 = Date.now(); AUD.parle = false;
+    AUD.timer = setInterval(majRecto, 500);
+    detecteSilence(stream);
+    majRecto();
+  }).catch(function(e){ toast('Micro inaccessible : autorisez le micro (' + e.name + ')') });
 }
-function repond(ok,etat,msg,detail){
-  var it=RUN.it,c=it.c;
-  RUN.verifie=true;
-  noteCarte(c,ok);
-  if(!ok){RUN.file.splice(Math.min(4,RUN.file.length),0,{t:it.t,c:c,retry:true});RUN.total++}
-  $('#rBas').innerHTML=retourFb(etat,msg,detail,(it.t==='ecrit'||it.t==='qcm')?c.son:'');
+ 
+// Arrête après 1,2 s de silence suivant la voix, après 6 s sans voix, ou au bout de 10 s
+function detecteSilence(stream){
+  var c = ctx();
+  var src = c.createMediaStreamSource(stream), an = c.createAnalyser(), d = new Float32Array(1024);
+  an.fftSize = 1024; src.connect(an); AUD.src = src;
+  var debut = Date.now(), voix = 0;
+  AUD.vad = setInterval(function(){
+    an.getFloatTimeDomainData(d);
+    var s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+    var fort = Math.sqrt(s / d.length) > 0.02, now = Date.now();
+    if (fort) { AUD.parle = true; voix = now }
+    if (AUD.parle && now - voix > 1200) arreteEnregistrement();
+    else if (!AUD.parle && now - debut > 6000) arreteEnregistrement();
+    else if (now - debut > 10000) arreteEnregistrement();
+  }, 60);
 }
-function verifie(){
-  if(!RUN||RUN.verifie)return;
-  var it=RUN.it,c=it.c;
-  if(it.t==='qcm'||it.t==='ecoute'){
-    if(RUN.sel==null)return;
-    var ok=RUN.sel===RUN.bon;
-    $$('.choix button').forEach(function(b,i){
-      b.disabled=true;b.classList.remove('sel');
-      if(i===RUN.bon)b.classList.add('bon');else if(i===RUN.sel)b.classList.add('mauvais');
+function arreteEnregistrement(){ if (AUD.mr && AUD.mr.state !== 'inactive') AUD.mr.stop() }
+ 
+function finEnregistrement(stream, blob){
+  stream.getTracks().forEach(function(t){ t.stop() });
+  clearInterval(AUD.timer); clearInterval(AUD.vad);
+  if (AUD.src) try { AUD.src.disconnect() } catch (e) {}
+  AUD.src = null; AUD.mr = null;
+  if (!RUN || !RUN.it) return;
+  var it = RUN.it;
+  if (!AUD.parle || blob.size < 1500) { toast('Rien entendu : parlez plus fort'); majRecto(); return }
+  it.blob = blob;
+  it.url = URL.createObjectURL(blob);
+  it.tent++;
+  if (!it.c.son) {
+    // Pas de modèle du professeur : l'enregistrement est transmis pour correction.
+    // « envoye » n'est vrai qu'après réception par le serveur.
+    it.envoi = true;
+    majRecto();
+    blobB64(blob).then(function(data){
+      return auth({ action: 'envoi', niveau: it.c.niv, leconId: it.c.lec, carte: it.c.k,
+        titre: it.c.a, mime: blob.type, data: data });
+    }).then(function(){
+      if (RUN && RUN.it === it) { it.envoi = false; it.envoye = true; majRecto() }
+    }).catch(function(e){
+      if (RUN && RUN.it === it) {
+        it.envoi = false; it.tent--; it.blob = null; it.url = '';
+        toast('⚠ Envoi impossible : ' + e.message);
+        majRecto();
+      }
     });
-    repond(ok,ok?'bon':'mauvais',ok?'Correct !':'Pas tout à fait',ok?'':'Réponse : <b>'+esc(RUN.opts[RUN.bon])+'</b>');
-  }else if(it.t==='ecrit'){
-    var sa=$('#saisie'),rep=canon(sa.value);if(!rep)return;
-    var exact=rep===canon(c.r),presque=!exact&&norm(rep)===norm(canon(c.r));
-    sa.disabled=true;
-    $$('.cars button').forEach(function(b){b.disabled=true});
-    if(exact){sa.classList.add('bon');repond(true,'bon','Correct !','')}
-    else if(presque){sa.classList.add('presque');repond(true,'presque','Presque ! Attention aux accents et aux macrons','Écrivez : <b>'+esc(c.r)+'</b>')}
-    else{sa.classList.add('mauvais');repond(false,'mauvais','Pas tout à fait','Réponse : <b>'+esc(c.r)+'</b>')}
+    return;
   }
-}
-function choisit(b){
-  if(!RUN||RUN.verifie)return;
-  RUN.sel=+b.dataset.i;
-  $$('.choix button').forEach(function(x){x.classList.toggle('sel',x===b)});
-  var v=$('[data-a=run-verif]');if(v)v.disabled=false;
-}
-function retourne(b){
-  b.classList.toggle('retourne');
-  if(RUN&&RUN.it&&RUN.it.t==='flip'&&!RUN.flipVu){
-    RUN.flipVu=true;
-    $('#rBas').innerHTML='<div class="duo"><button class="grosbtn rouge" data-a="run-note" data-ok="0">À revoir</button><button class="grosbtn vert" data-a="run-note" data-ok="1">Je savais</button></div>';
-  }
-}
-function noteFlip(ok){
-  if(!RUN||RUN.it.t!=='flip')return;
-  var it=RUN.it;
-  noteCarte(it.c,ok);
-  if(!ok&&!it.retry){RUN.file.push({t:'flip',c:it.c,retry:true});RUN.total++}
-  suite();
-}
-function insereCar(b){
-  var sa=$('#saisie');if(!sa||sa.disabled)return;
-  var c=b.dataset.c,i=sa.selectionStart==null?sa.value.length:sa.selectionStart,j=sa.selectionEnd==null?i:sa.selectionEnd;
-  sa.value=sa.value.slice(0,i)+c+sa.value.slice(j);
-  sa.focus();var p=i+c.length;try{sa.setSelectionRange(p,p)}catch(x){}
-  sa.dispatchEvent(new Event('input',{bubbles:true}));
-}
-function basculeMaj(){
-  RUN.maj=!RUN.maj;
-  $$('.cars button[data-c]').forEach(function(b){var x=RUN.maj?b.dataset.c.toUpperCase():b.dataset.c.toLowerCase();b.dataset.c=x;b.textContent=x});
-}
-function quitte(){
-  if(!RUN)return;
-  if(!confirm('Quitter la séance ? Les cartes déjà répondues sont conservées, mais la leçon ne sera pas validée.'))return;
-  sauve();fermeRunner();montreOnglet(S.onglet);
-}
-function fin(){
-  var nb=RUN.nb,prec=nb?Math.round(100*RUN.bons/nb):100;
-  var xp=RUN.bons*2+(RUN.mode==='lecon'?5:0)+(RUN.err===0?3:0);
-  var st=RUN.err===0?3:(RUN.err<=Math.ceil(nb/4)?2:1);
-  if(RUN.mode==='lecon')S.lecons[RUN.l.id]=Math.max(S.lecons[RUN.l.id]||0,st);
-  ajouteXp(xp);sauve();majEntete();
-  $('#rBarre').style.width='100%';
-  $('#rCorps').innerHTML='<div class="fin"><div class="grandemoji">'+(RUN.err===0?'🌺':'🎉')+'</div>'+
-    '<h2>'+(RUN.mode==='lecon'?'Leçon terminée !':'Révision terminée !')+'</h2>'+
-    (RUN.mode==='lecon'?'<div class="etoiles">'+etoiles(st)+'</div>':'')+
-    '<div class="stats3"><div><small>POINTS</small><b>+'+xp+'</b></div><div><small>PRÉCISION</small><b>'+prec+'%</b></div><div><small>SÉRIE</small><b>🔥 '+serieActuelle()+'</b></div></div>'+
-    (RUN.err?'<p class="msg">Les cartes ratées reviendront dans l\'onglet « '+esc(NOM_RAPPEL)+' ».</p>':'')+'</div>';
-  $('#rBas').innerHTML='<button class="grosbtn vert" data-a="run-fermer">Continuer</button>';
-  RUN.fini=true;
-}
-
-/* ---------- Enregistrement oral (niveau 2) ---------- */
-function oMaj(){
-  var rec=$('#oRec');if(!rec)return;
-  var enr=!!(ORAL.mr&&ORAL.mr.state==='recording');
-  rec.disabled=enr;rec.textContent=ORAL.blob?'● Réenregistrer':'● Enregistrer';
-  $('#oStop').disabled=!enr;$('#oSend').disabled=!ORAL.blob||enr;
-  $('#oTimer').textContent=enr?('● '+fmt((Date.now()-ORAL.t0)/1000)):'';
-  var au=$('#oAud');
-  if(ORAL.blob){if(au.getAttribute('src')!==ORAL.url)au.src=ORAL.url;au.hidden=false}else au.hidden=true;
-}
-function oDemarre(){
-  if(!navigator.mediaDevices||!window.MediaRecorder){alert('Votre navigateur ne permet pas l\'enregistrement. Utilisez une version récente de Chrome, Edge, Firefox ou Safari.');return}
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-    var types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],mime='';
-    for(var i=0;i<types.length;i++){if(MediaRecorder.isTypeSupported(types[i])){mime=types[i];break}}
-    var mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream),chunks=[];
-    mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-    mr.onstop=function(){
-      stream.getTracks().forEach(function(t){t.stop()});
-      var type=mr.mimeType||mime||'audio/webm',blob=new Blob(chunks,{type:type});
-      if(ORAL.url)URL.revokeObjectURL(ORAL.url);
-      clearInterval(ORAL.timer);
-      ORAL.blob=blob;ORAL.url=URL.createObjectURL(blob);ORAL.type=type;ORAL.mr=null;oMaj();
-    };
-    mr.start();ORAL.mr=mr;ORAL.t0=Date.now();ORAL.timer=setInterval(oMaj,500);oMaj();
-  }).catch(function(e){alert('Micro inaccessible. Autorisez l\'accès au micro dans votre navigateur. ('+e.name+')')});
-}
-function oArrete(){if(ORAL.mr&&ORAL.mr.state!=='inactive')ORAL.mr.stop()}
-function oEnvoie(){
-  if(!ORAL.blob||!RUN)return;
-  var l=RUN.l,m=$('#oMsg');m.textContent='Envoi en cours…';$('#oSend').disabled=true;
-  blobB64(ORAL.blob).then(function(b64){
-    return postEtu({action:'envoi',nom:USER.nom,prenom:USER.prenom,niveau:RUN.n,leconId:l.id,titre:l.titre,mime:ORAL.type,data:b64});
-  }).then(function(){
-    S.envois[l.id]={date:Date.now(),n:((S.envois[l.id]||{}).n||0)+1};
-    sauve();var mm=$('#oMsg');if(mm)mm.textContent='✔ Envoyé';
-  }).catch(function(e){var mm=$('#oMsg');if(mm)mm.textContent='⚠ Échec de l\'envoi, réessayez ('+e.message+')';oMaj()});
-}
-
-
-/* ---------- Cartes audio (mot et image) : comparaison avec l'enregistrement du professeur ---------- */
-var SEUIL=90;            // % minimum de similarité pour valider une carte
-var NB_BANDES=24, MAX_TRAMES=1500;
-var actx=null, AUD={mr:null,blob:null,url:'',t0:0,timer:0};
-function estAudio(c){return c.type==='mot'||c.type==='image'}
-function ctxAudio(){
-  if(!actx){var A=window.AudioContext||window.webkitAudioContext;actx=new A()}
-  return actx;
-}
-function decodeAudio(blob){
-  return blob.arrayBuffer().then(function(ab){
-    return new Promise(function(res,rej){ctxAudio().decodeAudioData(ab,res,rej)});
+  it.analyse = true;
+  majRecto();
+  analyse(it.c, blob).then(function(res){
+    if (RUN && RUN.it === it) { it.res = res; it.analyse = false; majRecto() }
+  }).catch(function(e){
+    if (RUN && RUN.it === it) {
+      it.tent--; it.blob = null; it.url = ''; it.analyse = false;
+      toast('⚠ ' + e.message);
+      majRecto();
+    }
   });
 }
-// FFT itérative (taille puissance de 2)
-function fft(re,im){
-  var n=re.length,i,j=0,k,len,t;
-  for(i=1;i<n;i++){var bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;
-    if(i<j){t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
-  for(len=2;len<=n;len<<=1){
-    var ang=-2*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang);
-    for(i=0;i<n;i+=len){
-      var ur=1,ui=0;
-      for(k=0;k<len/2;k++){
-        var a=i+k,b=a+len/2;
-        var vr=re[b]*ur-im[b]*ui,vi=re[b]*ui+im[b]*ur;
-        re[b]=re[a]-vr;im[b]=im[a]-vi;re[a]+=vr;im[a]+=vi;
-        t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t;
+ 
+/* ---------- Verso : réponse, résultat, suite ---------- */
+function verso(){
+  var it = RUN.it, c = it.c, res = it.res;
+  it.phase = 'verso';
+  var h = (c.img ? '<div class="img" data-fid="' + esc(c.img) + '"></div>' : '') +
+    '<div class="mot">' + esc(c.a) + '</div>' +
+    (c.type === 'lecture' && c.t ? '<div class="msg centre">' + esc(c.t) + '</div>' : '') +
+    (c.son ? '<div class="ctl" style="justify-content:center">' + btnSon(c.son, 'Écouter le modèle du professeur') + '</div>' : '') +
+    '<div class="msg centre">Votre enregistrement</div><audio controls src="' + it.url + '"></audio>';
+  if (res) {
+    h += '<div class="resultat ' + (res.pass ? 'ok' : 'ko') + '"><div class="note"><b>' + res.score + ' %</b>' +
+      '<small>' + (c.niv === 1 ? 'similarité avec le professeur' : 'prosodie comparée à celle du professeur') + '</small></div>' +
+      '<div class="valid ' + (res.pass ? 'ok' : 'ko') + '">' + (res.pass ? '✔ Validée' : '✖ Non validée (seuil ' + SEUIL[c.niv] + ' %)') + '</div>';
+    if (res.detail) h += '<div class="detail">Intonation ' + res.detail.intonation + ' · Rythme ' + res.detail.rythme + ' · Accentuation ' + res.detail.accent + '</div>';
+    h += '</div>';
+  } else if (!c.son) {
+    h += '<div class="resultat"><p class="msg">Pas de modèle enregistré pour cette carte : votre enregistrement a été transmis à votre enseignant.</p></div>';
+  }
+  $('#rCorps').innerHTML = h;
+  $('#rCorps').scrollTop = 0;
+  chargeImages($('#rCorps'));
+  var passe = !c.son || !!(res && res.pass), restants = TENTATIVES - it.tent, bas;
+  if (passe) bas = '<button class="grosbtn vert" data-a="continue" data-ok="1">Continuer</button>';
+  else if (restants > 0) bas = '<div class="duo"><button class="grosbtn" data-a="reessaie">Réessayer (' + restants + ' restant' + (restants > 1 ? 's' : '') + ')</button>' +
+    '<button class="grosbtn rouge" data-a="continue" data-ok="0">Passer</button></div>';
+  else bas = '<p class="msg centre">3 essais utilisés : la carte reviendra dans « ' + NOM_RAPPEL + ' ».</p>' +
+    '<button class="grosbtn rouge" data-a="continue" data-ok="0">Continuer</button>';
+  $('#rBas').innerHTML = bas;
+}
+ 
+function reessaie(){
+  var it = RUN.it;
+  if (it.url) URL.revokeObjectURL(it.url);
+  it.blob = null; it.url = ''; it.res = null; it.envoye = false; it.phase = 'recto';
+  vueRecto();
+}
+ 
+// Fin d'une carte : révision espacée et compte de la séance
+function termineCarte(passe){
+  var it = RUN.it, c = it.c, premier = passe && it.tent === 1;
+  noteCarte(c, premier);
+  if (passe) RUN.bons++;
+  if (!premier) RUN.err++;
+  RUN.file.shift();
+  RUN.fait++;
+  sauve();
+  prochaine();
+}
+ 
+function fin(){
+  var nb = RUN.nb, prec = nb ? Math.round(100 * RUN.bons / nb) : 100, err = RUN.err;
+  var etoile = err === 0 ? 3 : (err <= Math.ceil(nb / 4) ? 2 : 1);
+  var xp = RUN.bons * 2 + (RUN.mode === 'lecon' ? 5 : 0) + (err === 0 ? 3 : 0);
+  if (RUN.mode === 'lecon') S.lecons[RUN.lecon.id] = Math.max(S.lecons[RUN.lecon.id] || 0, etoile);
+  ajouteXp(xp);
+  sauve();
+  majEntete();
+  $('#rBarre').style.width = '100%';
+  $('#rCorps').innerHTML = '<div class="fin"><div style="font-size:4rem">' + (err === 0 ? '🌺' : '🎉') + '</div>' +
+    '<h2>' + (RUN.mode === 'lecon' ? 'Leçon terminée !' : 'Révision terminée !') + '</h2>' +
+    (RUN.mode === 'lecon' ? '<div style="font-size:2rem">' + etoiles(etoile) + '</div>' : '') +
+    '<div class="stats3"><div><small>POINTS</small><b>+' + xp + '</b></div><div><small>RÉUSSITE</small><b>' + prec + '%</b></div>' +
+    '<div><small>SÉRIE</small><b>🔥 ' + serieActuelle() + '</b></div></div>' +
+    (err ? '<p class="msg">Les cartes non validées reviendront dans l\'onglet « ' + NOM_RAPPEL + ' ».</p>' : '') + '</div>';
+  $('#rBas').innerHTML = '<button class="grosbtn vert" data-a="run-fermer">Continuer</button>';
+}
+ 
+function quitte(){
+  if (!RUN) return;
+  if (!confirm('Quitter la séance ? Les cartes déjà validées sont conservées.')) return;
+  sauve();
+  fermeRunner();
+  montreOnglet(S.onglet);
+}
+ 
+/* ==================== ANALYSE DE LA VOIX ==================== */
+function decode(blob){
+  return blob.arrayBuffer().then(function(ab){
+    return new Promise(function(res, rej){ ctx().decodeAudioData(ab, res, rej) });
+  });
+}
+function sonReference(id){
+  return chargeSons([id]).then(function(){
+    if (!sonCache[id]) throw new Error('Modèle du professeur indisponible');
+    return fetch(sonCache[id]).then(function(r){ return r.blob() });
+  });
+}
+function analyse(c, blob){
+  return sonReference(c.son).then(function(ref){
+    return Promise.all([decode(ref), decode(blob)]);
+  }).then(function(b){
+    if (c.niv === 1) {
+      var s = similarite(empreinteSpectrale(b[0]), empreinteSpectrale(b[1]));
+      return { score: s, detail: null, pass: s >= SEUIL[1] };
+    }
+    var p = prosodie(b[0], b[1]);
+    return { score: p.score, detail: p.detail, pass: p.score >= SEUIL[2] };
+  });
+}
+ 
+function mono(buf){
+  var L = buf.length, o = new Float32Array(L), ch = buf.numberOfChannels;
+  for (var c = 0; c < ch; c++) { var d = buf.getChannelData(c); for (var i = 0; i < L; i++) o[i] += d[i] / ch }
+  return o;
+}
+function sousEchantillonne(x, sr, cible){
+  var k = Math.max(1, Math.floor(sr / cible)), n = Math.floor(x.length / k), y = new Float32Array(n);
+  for (var i = 0; i < n; i++) { var s = 0; for (var j = 0; j < k; j++) s += x[i * k + j]; y[i] = s / k }
+  return { x: y, sr: sr / k };
+}
+// Énergie (RMS) par trame
+function trames(x, win, hop){
+  var n = Math.max(0, Math.floor((x.length - win) / hop) + 1), r = new Float64Array(n);
+  for (var t = 0; t < n; t++) {
+    var s = 0, o = t * hop;
+    for (var i = 0; i < win; i++) s += x[o + i] * x[o + i];
+    r[t] = Math.sqrt(s / win);
+  }
+  return r;
+}
+// Enveloppe en dB relative au maximum, limitée à la zone parlée
+function enveloppe(x, sr){
+  var win = Math.round(sr * 0.03), hop = Math.round(sr * 0.01), r = trames(x, win, hop), mx = 0;
+  for (var i = 0; i < r.length; i++) if (r[i] > mx) mx = r[i];
+  var db = [];
+  for (var j = 0; j < r.length; j++) db.push(20 * Math.log10(r[j] / (mx || 1) + 1e-6));
+  var a = -1, b = -1;
+  for (var k = 0; k < db.length; k++) if (db[k] > -35) { if (a < 0) a = k; b = k }
+  if (a < 0) return null;
+  return { db: db.slice(a, b + 1), rms: Array.prototype.slice.call(r, a, b + 1), debut: a, fin: b };
+}
+// Fréquence fondamentale (autocorrélation normalisée), une valeur par trame de 10 ms, null si non voisé
+function f0(x, sr){
+  var win = Math.round(sr * 0.04), hop = Math.round(sr * 0.01), r = trames(x, win, hop), mx = 0;
+  for (var i = 0; i < r.length; i++) if (r[i] > mx) mx = r[i];
+  var lo = Math.floor(sr / 400), hi = Math.ceil(sr / 75), out = [];
+  for (var t = 0; t < r.length; t++) {
+    if (r[t] < mx * 0.15) { out.push(null); continue }
+    var o = t * hop, e0 = 0;
+    for (var j = 0; j < win; j++) e0 += x[o + j] * x[o + j];
+    var best = 0, bl = 0;
+    for (var L = lo; L <= hi; L++) {
+      if (o + L + win > x.length) break;
+      var c = 0, eL = 0;
+      for (var m = 0; m < win; m++) { var v = x[o + m + L]; c += x[o + m] * v; eL += v * v }
+      var nrm = c / Math.sqrt(e0 * eL + 1e-12);
+      if (nrm > best) { best = nrm; bl = L }
+    }
+    out.push(best > 0.55 && bl ? sr / bl : null);
+  }
+  return out;
+}
+function argmax(a){ var m = 0; for (var i = 1; i < a.length; i++) if (a[i] > a[m]) m = i; return m }
+// Caractéristiques prosodiques d'un enregistrement
+function prosodieBrut(buf){
+  var x = mono(buf), d = sousEchantillonne(x, buf.sampleRate, 16000);
+  var env = enveloppe(d.x, d.sr);
+  if (!env) return null;
+  var tons = f0(d.x, d.sr).slice(env.debut, env.fin + 1).filter(function(v){ return v !== null });
+  var st = [];
+  if (tons.length >= 5) {
+    var tri = tons.slice().sort(function(a, b){ return a - b }), med = tri[tri.length >> 1];
+    st = tons.map(function(v){ return 12 * Math.log2(v / med) });  // demi-tons autour de la médiane
+  }
+  var env01 = env.db.map(function(v){ return Math.max(0, Math.min(1, (v + 35) / 35)) });
+  var pause = env.db.filter(function(v){ return v < -20 }).length / env.db.length;
+  return {
+    st: st, env: env01, pause: pause, dur: env.db.length,
+    posE: argmax(env.rms) / Math.max(1, env.rms.length - 1),
+    posF: st.length ? argmax(st) / Math.max(1, st.length - 1) : null
+  };
+}
+function redim(a, N){
+  if (!a.length) return [];
+  var o = new Array(N);
+  for (var i = 0; i < N; i++) {
+    var p = a.length === 1 ? 0 : i * (a.length - 1) / (N - 1), j = Math.floor(p), f = p - j;
+    o[i] = a[j] + (j + 1 < a.length ? (a[j + 1] - a[j]) * f : 0);
+  }
+  return o;
+}
+function dtw1(a, b){
+  var n = a.length, m = b.length, W = m + 1, D = new Float64Array((n + 1) * W).fill(Infinity);
+  D[0] = 0;
+  for (var i = 1; i <= n; i++) for (var j = 1; j <= m; j++) {
+    var c = Math.abs(a[i - 1] - b[j - 1]);
+    D[i * W + j] = c + Math.min(D[(i - 1) * W + j], D[i * W + j - 1], D[(i - 1) * W + j - 1]);
+  }
+  return D[n * W + m] / (n + m);
+}
+function scoreDtw(a, b, tol){
+  if (!a.length || !b.length) return 0;
+  return 100 * Math.max(0, 1 - dtw1(a, b) / tol);
+}
+// Prosodie : intonation (contour de hauteur), rythme (enveloppe, pauses, durée), accentuation (position des pics)
+function prosodie(A, B){
+  var pa = prosodieBrut(A), pb = prosodieBrut(B);
+  if (!pa || !pb) return { score: 0, detail: null };
+  var inton = (pa.st.length < 5 || pb.st.length < 5) ? 0 : scoreDtw(redim(pa.st, 120), redim(pb.st, 120), 3);
+  var rythme = 0.5 * scoreDtw(redim(pa.env, 120), redim(pb.env, 120), 0.35) +
+    0.25 * 100 * (1 - Math.abs(pa.pause - pb.pause)) +
+    0.25 * 100 * Math.min(pa.dur, pb.dur) / Math.max(pa.dur, pb.dur);
+  var ecartF = (pa.posF !== null && pb.posF !== null) ? Math.abs(pa.posF - pb.posF) : Math.abs(pa.posE - pb.posE);
+  var accent = 100 * Math.max(0, 1 - ((Math.abs(pa.posE - pb.posE) + ecartF) / 2) / 0.25);
+  var score = Math.round(0.45 * inton + 0.35 * rythme + 0.20 * accent);
+  return { score: Math.max(0, Math.min(100, score)),
+    detail: { intonation: Math.round(inton), rythme: Math.round(rythme), accent: Math.round(accent) } };
+}
+ 
+// Similarité spectrale (niveau intermédiaire) : bandes d'énergie, alignement temporel
+function fft(re, im){
+  var n = re.length, i, j = 0, k, len, t;
+  for (i = 1; i < n; i++) {
+    var bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t }
+  }
+  for (len = 2; len <= n; len <<= 1) {
+    var ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+    for (i = 0; i < n; i += len) {
+      var ur = 1, ui = 0;
+      for (k = 0; k < len / 2; k++) {
+        var a = i + k, b = a + len / 2;
+        var vr = re[b] * ur - im[b] * ui, vi = re[b] * ui + im[b] * ur;
+        re[b] = re[a] - vr; im[b] = im[a] - vi; re[a] += vr; im[a] += vi;
+        t = ur * wr - ui * wi; ui = ur * wi + ui * wr; ur = t;
       }
     }
   }
 }
-// Empreinte : énergie par bandes (échelle logarithmique), silences retirés, moyenne retirée
-function empreinte(buf){
-  var sr=buf.sampleRate,L=buf.length,ch=buf.numberOfChannels,mono=new Float64Array(L),i,k,b,t;
-  for(var c=0;c<ch;c++){var d=buf.getChannelData(c);for(i=0;i<L;i++)mono[i]+=d[i]/ch}
-  var N=1024,hop=Math.round(sr*0.01),pw=[],en=[];
-  for(var s=0;s+N<=L;s+=hop){
-    var re=new Float64Array(N),im=new Float64Array(N),e=0;
-    for(i=0;i<N;i++){var w=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));re[i]=mono[s+i]*w;e+=mono[s+i]*mono[s+i]}
-    fft(re,im);
-    var p=new Float64Array(N/2+1);
-    for(k=0;k<=N/2;k++)p[k]=re[k]*re[k]+im[k]*im[k];
-    pw.push(p);en.push(e);
+function empreinteSpectrale(buf){
+  var sr = buf.sampleRate, x = mono(buf), L = x.length, i, k, b, t;
+  var N = 1024, hop = Math.round(sr * 0.01), pw = [], en = [];
+  for (var s = 0; s + N <= L; s += hop) {
+    var re = new Float64Array(N), im = new Float64Array(N), e = 0;
+    for (i = 0; i < N; i++) { var w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)); re[i] = x[s + i] * w; e += x[s + i] * x[s + i] }
+    fft(re, im);
+    var p = new Float64Array(N / 2 + 1);
+    for (k = 0; k <= N / 2; k++) p[k] = re[k] * re[k] + im[k] * im[k];
+    pw.push(p); en.push(e);
   }
-  if(!en.length)return [];
-  var maxE=0;for(t=0;t<en.length;t++)if(en[t]>maxE)maxE=en[t];
-  var debut=-1,fin=-1;
-  for(t=0;t<en.length;t++)if(en[t]>maxE*1e-3){if(debut<0)debut=t;fin=t}
-  if(debut<0)return [];
-  var pas=Math.max(1,Math.ceil((fin-debut+1)/MAX_TRAMES));
-  var bords=[],lo=100,hi=Math.min(8000,sr/2);
-  for(b=0;b<=NB_BANDES;b++)bords.push(lo*Math.pow(hi/lo,b/NB_BANDES));
-  var trames=[];
-  for(t=debut;t<=fin;t+=pas){
-    var v=new Float64Array(NB_BANDES+1);
-    for(b=0;b<NB_BANDES;b++){
-      var k1=Math.max(1,Math.round(bords[b]*N/sr)),k2=Math.max(k1+1,Math.round(bords[b+1]*N/sr)),somme=0;
-      for(k=k1;k<k2&&k<=N/2;k++)somme+=pw[t][k];
-      v[b]=Math.log(somme+1e-10);
+  if (!en.length) return [];
+  var maxE = 0; for (t = 0; t < en.length; t++) if (en[t] > maxE) maxE = en[t];
+  var debut = -1, fin = -1;
+  for (t = 0; t < en.length; t++) if (en[t] > maxE * 1e-3) { if (debut < 0) debut = t; fin = t }
+  if (debut < 0) return [];
+  var pas = Math.max(1, Math.ceil((fin - debut + 1) / 600));
+  var bords = [], lo = 100, hi = Math.min(8000, sr / 2), NB = 24;
+  for (b = 0; b <= NB; b++) bords.push(lo * Math.pow(hi / lo, b / NB));
+  var out = [];
+  for (t = debut; t <= fin; t += pas) {
+    var v = new Float64Array(NB + 1);
+    for (b = 0; b < NB; b++) {
+      var k1 = Math.max(1, Math.round(bords[b] * N / sr)), k2 = Math.max(k1 + 1, Math.round(bords[b + 1] * N / sr)), somme = 0;
+      for (k = k1; k < k2 && k <= N / 2; k++) somme += pw[t][k];
+      v[b] = Math.log(somme + 1e-10);
     }
-    v[NB_BANDES]=Math.log(en[t]+1e-10);
-    trames.push(v);
+    v[NB] = Math.log(en[t] + 1e-10);
+    out.push(v);
   }
-  var moy=new Float64Array(NB_BANDES+1);
-  trames.forEach(function(v){for(b=0;b<=NB_BANDES;b++)moy[b]+=v[b]/trames.length});
-  trames.forEach(function(v){for(b=0;b<=NB_BANDES;b++)v[b]-=moy[b]});
-  return trames;
+  var moy = new Float64Array(NB + 1);
+  out.forEach(function(v){ for (b = 0; b <= NB; b++) moy[b] += v[b] / out.length });
+  out.forEach(function(v){ for (b = 0; b <= NB; b++) v[b] -= moy[b] });
+  return out;
 }
-function produit(a,b){var s=0;for(var i=0;i<a.length;i++)s+=a[i]*b[i];return s}
-function norme(a){return Math.sqrt(produit(a,a))}
-// Alignement temporel (DTW) puis similarité moyenne en %
-function similarite(A,B){
-  var n=A.length,m=B.length;
-  if(!n||!m)return 0;
-  var na=A.map(norme),nb=B.map(norme),W=m+1;
-  var D=new Float64Array((n+1)*W).fill(Infinity);D[0]=0;
-  for(var i=1;i<=n;i++)for(var j=1;j<=m;j++){
-    var cos=produit(A[i-1],B[j-1])/(na[i-1]*nb[j-1]+1e-12);
-    D[i*W+j]=(1-cos)+Math.min(D[(i-1)*W+j],D[i*W+j-1],D[(i-1)*W+j-1]);
+function produit(a, b){ var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s }
+function similarite(A, B){
+  var n = A.length, m = B.length;
+  if (!n || !m) return 0;
+  var na = A.map(function(v){ return Math.sqrt(produit(v, v)) }), nb = B.map(function(v){ return Math.sqrt(produit(v, v)) });
+  var W = m + 1, D = new Float64Array((n + 1) * W).fill(Infinity); D[0] = 0;
+  for (var i = 1; i <= n; i++) for (var j = 1; j <= m; j++) {
+    var cos = produit(A[i - 1], B[j - 1]) / (na[i - 1] * nb[j - 1] + 1e-12);
+    D[i * W + j] = (1 - cos) + Math.min(D[(i - 1) * W + j], D[i * W + j - 1], D[(i - 1) * W + j - 1]);
   }
-  var d=D[n*W+m]/(n+m);
-  return Math.max(0,Math.min(100,Math.round(100*(1-d))));
+  var d = D[n * W + m] / (n + m);
+  return Math.max(0, Math.min(100, Math.round(100 * (1 - d))));
 }
-function sonReference(id){
-  if(!id)return Promise.reject(new Error('Pas d\'enregistrement du professeur pour cette carte'));
-  return chargeSons([id]).then(function(){
-    if(!sonCache[id])throw new Error('Son du professeur indisponible');
-    return fetch(sonCache[id]).then(function(r){return r.blob()});
-  });
-}
-function noteEnregistrement(c,blob){
-  return sonReference(c.son).then(function(ref){
-    return Promise.all([decodeAudio(ref),decodeAudio(blob)]);
-  }).then(function(bu){
-    return similarite(empreinte(bu[0]),empreinte(bu[1]));
-  });
-}
-function htmlAudio(c){
-  return '<p class="invite">'+(c.type==='image'?'Nommez l\'image à voix haute':'Lisez à voix haute')+'</p>'+
-    '<div class="flip audio" id="fAud"><div class="in">'+
-      '<div class="face recto">'+imgZone(c.img)+(c.type==='mot'?'<div class="mot">'+esc(c.r)+'</div>':'')+
-        '<div class="oral"><div class="ctl"><button type="button" data-a="a-rec" id="aRec">🎙 Appuyer et parler</button><button type="button" data-a="a-stop" id="aStop" disabled>■ Arrêter</button><span class="timer" id="aTimer"></span></div>'+
-        '<audio controls hidden id="aAud"></audio></div></div>'+
-      '<div class="face verso" id="aVerso"></div></div></div>';
-}
-
-function aMaj(){
-  var rec=$('#aRec');if(!rec)return;
-  var enr=!!(AUD.mr&&AUD.mr.state==='recording');
-  rec.disabled=enr;rec.textContent=enr?'● Je parle…':(AUD.blob?'🎙 Réenregistrer':'🎙 Appuyer et parler');
-  $('#aStop').disabled=!enr;
-  $('#aTimer').textContent=enr?('● '+fmt((Date.now()-AUD.t0)/1000)):'';
-  var nt=$('#aNote');if(nt)nt.disabled=!AUD.blob||enr;
-  var au=$('#aAud');
-  if(AUD.blob){if(au.getAttribute('src')!==AUD.url)au.src=AUD.url;au.hidden=false}else au.hidden=true;
-}
-function aDemarre(){
-  if(!navigator.mediaDevices||!window.MediaRecorder){toast('Votre navigateur ne permet pas l\'enregistrement.');return}
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-    var types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'],mime='';
-    for(var i=0;i<types.length;i++){if(MediaRecorder.isTypeSupported(types[i])){mime=types[i];break}}
-    var mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream),chunks=[];
-    mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-    mr.onstop=function(){
-      stream.getTracks().forEach(function(t){t.stop()});
-      clearInterval(AUD.timer);clearInterval(AUD.vad);
-      try{AUD.src.disconnect()}catch(x){}
-      AUD.blob=new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'});
-      if(AUD.rienEntendu){AUD.rienEntendu=false;toast('Rien entendu : appuyez et parlez plus fort')}
-      if(AUD.url)URL.revokeObjectURL(AUD.url);
-      AUD.url=URL.createObjectURL(AUD.blob);AUD.mr=null;aMaj();
-    };
-    mr.start();AUD.mr=mr;AUD.t0=Date.now();AUD.timer=setInterval(aMaj,500);aMaj();
-    // Arrêt automatique : après la voix, un silence de 1,2 s arrête l'enregistrement (10 s maximum)
-    var ctx=ctxAudio();if(ctx.state==='suspended')ctx.resume();
-    var src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser(),donnees=new Float32Array(1024);
-    an.fftSize=1024;src.connect(an);
-    var debut=Date.now(),derniereVoix=0,a_parle=false;
-    AUD.vad=setInterval(function(){
-      an.getFloatTimeDomainData(donnees);
-      var s=0;for(var i=0;i<donnees.length;i++)s+=donnees[i]*donnees[i];
-      var fort=Math.sqrt(s/donnees.length)>0.02,now=Date.now();
-      if(fort){a_parle=true;derniereVoix=now}
-      if(a_parle&&now-derniereVoix>1200)aArrete();
-      else if(!a_parle&&now-debut>5000){AUD.rienEntendu=true;aArrete()}
-      else if(now-debut>10000)aArrete();
-    },60);
-    AUD.src=src;
-  }).catch(function(e){toast('Micro inaccessible : autorisez le micro dans votre navigateur ('+e.name+')')});
-}
-function aArrete(){if(AUD.mr&&AUD.mr.state!=='inactive')AUD.mr.stop()}
-function aNote(){
-  if(!AUD.blob||!RUN||!RUN.it||RUN.it.t!=='audio')return;
-  var c=RUN.it.c,b=$('#aNote');b.disabled=true;b.textContent='Analyse en cours…';
-  noteEnregistrement(c,AUD.blob).then(function(note){
-    if(!RUN||RUN.it.c!==c)return;
-    RUN.aud.dernier=note;
-    if(RUN.aud.meilleur===null||note>RUN.aud.meilleur)RUN.aud.meilleur=note;
-    versoAudio(c);
-  }).catch(function(e){
-    if(b){b.disabled=false;b.textContent='Valider mon enregistrement'}
-    toast('⚠ '+e.message);
-  });
-}
-function versoAudio(c){
-  var a=RUN.aud,m=a.meilleur,valide=m>=SEUIL;
-  var h='<div class="rep"><div class="mot">'+esc(c.r)+'</div></div>';
-  if(valide&&a.corrige){
-    h+='<div class="valid ok">✔ Validée après le corrigé</div>';
-  }else{
-    h+='<div class="note '+(valide?'ok':'ko')+'"><b>'+a.dernier+' %</b><small>similarité avec le professeur</small></div>'+
-       '<div class="valid '+(valide?'ok':'ko')+'">'+(valide?'✔ Validée':'✖ Non validée (seuil '+SEUIL+' %)')+'</div>';
-  }
-  if(AUD.url)h+='<div class="msg">Votre enregistrement</div><audio controls src="'+AUD.url+'"></audio>';
-  $('#aVerso').innerHTML=h;
-  $('#fAud').classList.add('retourne');
-  basAudio(c);
-}
-// Le corrigé n'est proposé qu'après une note insuffisante, et il faut l'écouter avant de réessayer
-function basAudio(c){
-  var a=RUN.aud,b;
-  if(a.meilleur>=SEUIL) b='<button class="grosbtn vert" data-a="a-valide">Continuer</button>';
-  else if(c.son&&!a.corrige) b='<button class="grosbtn" data-a="a-corrige" data-son="'+esc(c.son)+'">Écouter le corrigé</button>';
-  else b='<div class="duo"><button class="grosbtn" data-a="a-reessaie">Réessayer</button><button class="grosbtn rouge" data-a="a-passe">Passer</button></div>';
-  $('#rBas').innerHTML=b;
-}
-function aCorrige(b){
-  if(!RUN||!RUN.it||RUN.it.t!=='audio')return;
-  RUN.aud.corrige=true;
-  jouerSon(b);
-  basAudio(RUN.it.c);
-}
-function aReessaie(){
-  AUD.blob=null;
-  if(AUD.url)URL.revokeObjectURL(AUD.url);AUD.url='';
-  var f=$('#fAud');if(f)f.classList.remove('retourne');
-  $('#rBas').innerHTML='<button class="grosbtn" data-a="a-note" id="aNote" disabled>Valider mon enregistrement</button>';
-  aMaj();
-}
-// Validation : la carte est comptée réussie si la meilleure note atteint le seuil
-function aFin(ok){
-  if(!RUN||!RUN.it||RUN.it.t!=='audio')return;
-  var it=RUN.it,c=it.c;
-  if(!it.retry&&!ok&&RUN.aud&&RUN.aud.meilleur!==null){}
-  S.audio=S.audio||{};
-  S.audio[c.k]={meilleur:RUN.aud.meilleur,valide:ok,apresCorrige:!!RUN.aud.corrige,date:Date.now()};
-  noteCarte(c,ok);
-  if(!ok&&!it.retry){RUN.file.splice(Math.min(4,RUN.file.length),0,{t:'audio',c:c,retry:true});RUN.total++}
-  clearInterval(AUD.timer);
-  suite();
-}
-
-/* ---------- Mot de passe ---------- */
+ 
+/* ==================== MOT DE PASSE ==================== */
 function changeMdp(){
-  var n=prompt('Nouveau mot de passe (4 à 30 caractères) :');if(n===null)return;n=n.trim();
-  if(n.length<4||n.length>30){alert('Le mot de passe doit contenir 4 à 30 caractères.');return}
-  if((prompt('Confirmez le nouveau mot de passe :')||'').trim()!==n){alert('Les deux saisies ne correspondent pas.');return}
-  postEtu({action:'change_mdp',nom:USER.nom,prenom:USER.prenom,nouveau:n}).then(function(){USER.pin=n;alert('Mot de passe modifié.')}).catch(function(e){alert(e.message)});
+  var n = prompt('Nouveau mot de passe (4 à 30 caractères) :'); if (n === null) return;
+  n = n.trim();
+  if (n.length < 4 || n.length > 30) return alert('Le mot de passe doit contenir 4 à 30 caractères.');
+  if ((prompt('Confirmez le nouveau mot de passe :') || '').trim() !== n) return alert('Les deux saisies ne correspondent pas.');
+  auth({ action: 'change_mdp', nouveau: n, memoriser: MEMO })
+    .then(function(j){
+      USER.pin = n;
+      USER.token = j.token || null;
+      enregistreLocal();
+      alert('Mot de passe modifié.');
+    })
+    .catch(function(e){ alert(e.message) });
 }
-
-/* ==================================================================== */
-/*  Espace enseignant                                                    */
-/* ==================================================================== */
+ 
+/* ==================== ESPACE ENSEIGNANT ==================== */
+var PROF = null, VUE = 'inscrits';
+ 
 function ecranProf(){
-  PROF=null;document.body.classList.add('sansnav');
-  $('#app').innerHTML='<header><div class="entete"><div><h1>Espace enseignant formateur</h1><div class="msg" style="color:#dbe8f5"><a href="#" id="quitter" style="color:#dbe8f5">← Quitter</a></div></div>'+MARQUE+'</div></header><main>'+panneauProf()+'</main>'+PIED;
-  $('#quitter').onclick=function(ev){ev.preventDefault();ecranConnexion()};
-  $('#profMdp').addEventListener('keydown',function(ev){if(ev.key==='Enter')profEntrer()});
+  PROF = null; USER = null;
+  document.body.classList.add('sansnav');
+  $('#app').innerHTML = '<header><div class="entete"><div><h1 style="margin:0;font-size:1.1rem">Espace enseignant formateur</h1>' +
+    '<button class="lien blanc" id="pQuitter">← Quitter</button></div><div class="marque">Piirou</div></div></header>' +
+    '<main><div class="card" id="pLogin"><label>Mot de passe enseignant<input type="password" id="pMdp" style="width:100%"></label>' +
+    '<button class="primaire" id="pEntrer" style="margin-top:8px">Entrer</button><p class="msg" id="pMsg"></p></div>' +
+    '<div id="pZone"></div></main>' + PIED;
+  $('#pQuitter').onclick = function(){ ecranConnexion() };
+  $('#pEntrer').onclick = pEntrer;
+  $('#pMdp').addEventListener('keydown', function(e){ if (e.key === 'Enter') pEntrer() });
 }
-function panneauProf(){
-  return '<div id="profLogin"><label>Mot de passe enseignant <input type="password" id="profMdp"></label> '+
-    '<button class="primaire" data-a="prof-entrer">Entrer</button> <span class="msg" id="profMsg"></span></div><div id="profZone"></div>';
-}
-var VUE='inscrits';
-function profCharge(mdp){
-  return post({action:'prof_liste',mdp:mdp}).then(function(r){
-    PROF={mdp:mdp,etudiants:r.etudiants||[],inscrits:r.inscrits||[],code:r.codeClasse||'',lecons:r.lecons||{1:[],2:[]},cartes:r.cartes||{1:0,2:0}};
+function pCharge(mdp){
+  return appel({ action: 'prof_liste', mdp: mdp }).then(function(r){
+    PROF = { mdp: mdp, etudiants: r.etudiants || [], code: r.codeClasse || '', lecons: r.lecons || { 1: [], 2: [] },
+      manquants: r.manquants || [] };
   });
 }
-function profEntrer(){
-  var m=$('#profMsg');m.textContent='Chargement…';
-  profCharge($('#profMdp').value).then(function(){m.textContent='';$('#profLogin').hidden=true;VUE='inscrits';profAccueil()}).catch(function(e){m.textContent='⚠ '+e.message});
+function pEntrer(){
+  $('#pMsg').textContent = 'Chargement…';
+  pCharge($('#pMdp').value).then(function(){
+    $('#pLogin').hidden = true; VUE = 'inscrits'; pAccueil();
+  }).catch(function(e){ $('#pMsg').textContent = '⚠ ' + e.message });
 }
-function profAccueil(){if(VUE==='suivi')profListe();else profInscrits()}
-function enTeteProf(){
-  function b(v,t){return '<button data-a="prof-vue" data-v="'+v+'"'+(VUE===v?' class="primaire"':'')+'>'+t+'</button>'}
-  return '<div class="card"><h3>🔑 Code de classe</h3><div class="grand">'+esc(PROF.code)+'</div>'+
-    '<div class="ctl"><button class="primaire" data-a="prof-copier">📋 Copier le message d\'invitation</button><button data-a="prof-code">↻ Nouveau code</button><span class="msg" id="codeMsg"></span></div></div>'+
-    '<div class="ctl">'+b('inscrits','👥 Inscrits ('+PROF.inscrits.length+')')+b('suivi','📝 Suivi et notes')+'<button data-a="prof-refresh">↻ Actualiser</button></div>';
+function pAccueil(){ if (VUE === 'suivi') pSuivi(); else pInscrits() }
+function pEntete(){
+  var nb = PROF.etudiants.length, avec = PROF.etudiants.filter(function(e){ return e.compte }).length;
+  var manq = PROF.manquants.length ? '<p class="msg" style="color:var(--err)">Dossier introuvable dans Drive : ' + esc(PROF.manquants.join(', ')) + '</p>' : '';
+  return manq +
+    '<div class="card"><h3>🔑 Code de classe</h3><div class="grand">' + esc(PROF.code) + '</div>' +
+    '<div class="ctl"><button class="primaire" data-a="p-copier">📋 Copier le message d\'invitation</button>' +
+    '<button data-a="p-code">↻ Nouveau code</button><span class="msg" id="pInfo"></span></div></div>' +
+    '<div class="ctl"><button data-a="p-vue" data-v="inscrits" class="' + (VUE === 'inscrits' ? 'primaire' : '') + '">👥 Étudiants inscrits (' + nb + ', ' + avec + ' avec accès)</button>' +
+    '<button data-a="p-vue" data-v="suivi" class="' + (VUE === 'suivi' ? 'primaire' : '') + '">📝 Suivi et notes</button>' +
+    '<button data-a="p-refresh">↻ Actualiser</button></div>';
 }
-function profInscrits(){
-  var l=PROF.inscrits.slice().sort(function(a,b){return (a.nom+' '+a.prenom).localeCompare(b.nom+' '+b.prenom,'fr')});
-  var h=enTeteProf()+'<div class="card"><h3>➕ Ajouter un étudiant</h3><div class="ctl"><input id="iNom" placeholder="Nom"><input id="iPrenom" placeholder="Prénom"><button class="primaire" data-a="prof-ajout">Ajouter</button></div>'+
-    '<details><summary>Ajouter plusieurs étudiants d\'un coup</summary><textarea id="iListe" style="min-height:110px" placeholder="Un étudiant par ligne : NOM ; Prénom"></textarea><div class="ctl"><button data-a="prof-ajouts">Ajouter la liste</button></div></details><div class="msg" id="iMsg"></div></div>'+
-    '<div class="card"><h3>Liste des inscrits</h3><input id="iCherche" placeholder="🔍 Rechercher un nom" style="width:100%">';
-  if(!l.length)h+='<p class="msg">Aucun inscrit pour le moment.</p>';
+function pInscrits(){
+  var l = PROF.etudiants.slice().sort(function(a, b){ return (a.nom + ' ' + a.prenom).localeCompare(b.nom + ' ' + b.prenom, 'fr') });
+  var h = pEntete() +
+    '<div class="card"><h3>➕ Ajouter un étudiant</h3><div class="ctl">' +
+    '<input id="iNom" placeholder="Nom"><input id="iPrenom" placeholder="Prénom"><button class="primaire" data-a="p-ajout">Ajouter</button></div>' +
+    '<details><summary>Ajouter plusieurs étudiants</summary><textarea id="iListe" placeholder="Un étudiant par ligne : NOM ; Prénom"></textarea>' +
+    '<div class="ctl"><button data-a="p-ajouts">Ajouter la liste</button></div></details><p class="msg" id="iMsg"></p></div>' +
+    '<div class="card"><h3>Liste des inscrits</h3><input id="iCherche" placeholder="🔍 Rechercher un nom" style="width:100%;margin-bottom:8px">';
+  if (!l.length) h += '<p class="msg">Aucun inscrit pour le moment.</p>';
   l.forEach(function(x){
-    h+='<div class="ligne"><span><b>'+esc(x.nom)+'</b> '+esc(x.prenom)+'<br><span class="msg">'+(x.compte?'✔ accès créé':'○ pas encore connecté')+'</span></span>'+
-      '<span>'+(x.compte?'<button data-a="prof-mdp" data-nom="'+esc(x.nom)+'" data-prenom="'+esc(x.prenom)+'" title="Réinitialiser le mot de passe">🔑</button> ':'')+
-      '<button data-a="prof-retirer" data-nom="'+esc(x.nom)+'" data-prenom="'+esc(x.prenom)+'">✕ Retirer</button></span></div>';
+    h += '<div class="ligne" data-nom="' + esc(x.nom + ' ' + x.prenom) + '"><span><b>' + esc(x.nom) + '</b> ' + esc(x.prenom) +
+      '<br><span class="msg">' + (x.compte ? '✔ accès créé' : '○ pas encore connecté') + '</span></span>' +
+      '<span class="ctl" style="margin:0">' +
+      (x.compte ? '<button data-a="p-detail" data-i="' + PROF.etudiants.indexOf(x) + '">Ouvrir</button>' : '') +
+      (x.compte ? '<button data-a="p-mdp" data-nom="' + esc(x.nom) + '" data-prenom="' + esc(x.prenom) + '" title="Réinitialiser le mot de passe">🔑</button>' : '') +
+      '<button class="rouge" data-a="p-retirer" data-nom="' + esc(x.nom) + '" data-prenom="' + esc(x.prenom) + '">Retirer</button></span></div>';
   });
-  $('#profZone').innerHTML=h+'</div>';
-  $('#iCherche').addEventListener('input',function(){var q=norm(this.value);$$('.ligne').forEach(function(z){z.style.display=norm(z.firstChild.textContent).indexOf(q)>-1?'':'none'})});
-}
-function profAjoute(liste){
-  var m=$('#iMsg');
-  if(!liste.length||liste.some(function(x){return !x.nom||!x.prenom})){m.textContent='Chaque étudiant doit avoir un nom et un prénom.';return}
-  m.textContent='Ajout en cours…';
-  post({action:'prof_inscrire',mdp:PROF.mdp,eleves:liste}).then(function(j){PROF.inscrits=j.inscrits;profInscrits();$('#iMsg').textContent='✔ '+j.ajoutes+' étudiant(s) ajouté(s)'}).catch(function(e){m.textContent='⚠ '+e.message});
-}
-function lisListe(t){
-  return t.split('\n').map(function(l){return l.trim()}).filter(Boolean).map(function(l){
-    var p=l.split(/[;,\t]/);if(p.length<2){var m=l.split(/\s+/);p=[m.shift(),m.join(' ')]}
-    return {nom:p[0].trim(),prenom:p[1].trim()};
+  $('#pZone').innerHTML = h + '</div>';
+  $('#iCherche').addEventListener('input', function(){
+    var q = slug(this.value);
+    $$('.ligne').forEach(function(z){ z.style.display = slug(z.dataset.nom).indexOf(q) > -1 ? '' : 'none' });
   });
 }
-function actionInscrits(a,b){
-  var d=b.dataset;
-  if(a==='prof-vue'){VUE=d.v;profAccueil()}
-  else if(a==='prof-ajout')profAjoute([{nom:$('#iNom').value.trim(),prenom:$('#iPrenom').value.trim()}]);
-  else if(a==='prof-ajouts')profAjoute(lisListe($('#iListe').value));
-  else if(a==='prof-retirer'){
-    if(!confirm('Retirer '+d.prenom+' '+d.nom+' de la liste ? Son accès est bloqué, ses travaux sont conservés.'))return;
-    post({action:'prof_desinscrire',mdp:PROF.mdp,nom:d.nom,prenom:d.prenom}).then(function(j){PROF.inscrits=j.inscrits;profInscrits()}).catch(function(e){alert(e.message)});
-  }else if(a==='prof-mdp'){
-    if(!confirm('Réinitialiser le mot de passe de '+d.prenom+' '+d.nom+' ? Il en choisira un nouveau avec le code de classe.'))return;
-    post({action:'prof_reset',mdp:PROF.mdp,nom:d.nom,prenom:d.prenom}).then(function(){return profCharge(PROF.mdp)}).then(profAccueil).catch(function(e){alert(e.message)});
-  }else if(a==='prof-code'){
-    if(!confirm('Créer un nouveau code de classe ? L\'ancien ne fonctionnera plus pour les premières connexions.'))return;
-    post({action:'prof_code',mdp:PROF.mdp}).then(function(j){PROF.code=j.codeClasse;profAccueil()}).catch(function(e){alert(e.message)});
-  }else if(a==='prof-copier'){
-    var t=TITRE+'\n'+location.origin+location.pathname+'\nCode de classe : '+PROF.code+'\nCliquez sur « Première connexion », puis choisissez votre mot de passe.';
-    var ko=function(){prompt('Copiez ce message :',t)};
-    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('#codeMsg').textContent='✔ Message copié'},ko);else ko();
-  }
-}
-function statsEtu(et){
-  var E=et.etat||{},L=E.lecons||{},C=E.cartes||{},r={1:0,2:0};
-  [1,2].forEach(function(n){PROF.lecons[n].forEach(function(l){if(L[l.id]!==undefined)r[n]++})});
-  var vues=0,maitr=0;
-  Object.keys(C).forEach(function(k){vues++;if(C[k][0]>=5)maitr++});
-  var serie=(E.serie&&E.serie.j>=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)-1)?E.serie.n:0;
-  return {l:r,vues:vues,maitr:maitr,xp:E.xp||0,serie:serie};
+function pStats(et){
+  var E = et.etat || {}, L = E.lecons || {}, C = E.cartes || {}, r = { 1: 0, 2: 0 }, vues = 0, maitr = 0;
+  [1, 2].forEach(function(n){ (PROF.lecons[n] || []).forEach(function(l){ if (L[l.id] !== undefined) r[n]++ }) });
+  Object.keys(C).forEach(function(k){ vues++; if (C[k][0] >= 5) maitr++ });
+  var serie = (E.serie && E.serie.j >= auj() - 1) ? E.serie.n : 0;
+  return { l: r, vues: vues, maitr: maitr, xp: E.xp || 0, serie: serie };
 }
 function moyenne(n){
-  var s=0,k=0;['n1','n2'].forEach(function(c){var x=parseFloat(String(n[c]).replace(',','.'));if(!isNaN(x)){s+=x;k++}});
-  return k?Math.round(10*s/k)/10:'';
+  var s = 0, k = 0;
+  ['n1', 'n2'].forEach(function(c){ var x = parseFloat(String(n[c]).replace(',', '.')); if (!isNaN(x)) { s += x; k++ } });
+  return k ? Math.round(10 * s / k) / 10 : '';
 }
-function profListe(){
-  var l=PROF.etudiants.slice().sort(function(a,b){return (a.nom+a.prenom).localeCompare(b.nom+b.prenom)});
-  var h=enTeteProf()+'<div class="ctl"><b>'+l.length+' étudiant(s)</b><button data-a="prof-csv">Exporter les notes (CSV)</button></div><div class="defile">';
-  h+='<table><tr><th>Étudiant</th><th>Niveau 1</th><th>Niveau 2</th><th>Cartes maîtrisées</th><th>Points</th><th>Série</th><th>Dernière activité</th><th>Moyenne</th><th></th></tr>';
+function pSuivi(){
+  var l = PROF.etudiants.slice().sort(function(a, b){ return (a.nom + a.prenom).localeCompare(b.nom + b.prenom, 'fr') });
+  var h = pEntete() + '<div class="ctl"><b>' + l.length + ' étudiant(s)</b><button data-a="p-csv">Exporter les notes (CSV)</button></div><div class="defile"><table>' +
+    '<tr><th>Étudiant</th><th>' + LIBELLE[1] + '</th><th>' + LIBELLE[2] + '</th><th>Cartes maîtrisées</th><th>Points</th><th>Série</th><th>Dernière activité</th><th>Moyenne</th><th></th></tr>';
   l.forEach(function(et){
-    var s=statsEtu(et),n=et.notes||{};
-    h+='<tr><td>'+esc(et.nom+' '+et.prenom)+'</td>'+
-      '<td>'+s.l[1]+'/'+PROF.lecons[1].length+'</td><td>'+s.l[2]+'/'+PROF.lecons[2].length+'</td>'+
-      '<td>'+s.maitr+'/'+s.vues+'</td><td>'+s.xp+'</td><td>🔥 '+s.serie+'</td>'+
-      '<td>'+(et.maj?dateCourte(et.maj):'—')+'</td><td>'+(moyenne(n)===''?'—':moyenne(n)+'/20')+'</td>'+
-      '<td><button data-a="prof-detail" data-i="'+PROF.etudiants.indexOf(et)+'">Ouvrir</button></td></tr>';
+    var s = pStats(et), n = et.notes || {};
+    h += '<tr><td>' + esc(et.nom + ' ' + et.prenom) + '</td>' +
+      '<td>' + s.l[1] + '/' + (PROF.lecons[1] || []).length + '</td><td>' + s.l[2] + '/' + (PROF.lecons[2] || []).length + '</td>' +
+      '<td>' + s.maitr + '/' + s.vues + '</td><td>' + s.xp + '</td><td>🔥 ' + s.serie + '</td>' +
+      '<td>' + (et.maj ? dateCourte(et.maj) : '—') + '</td><td>' + (moyenne(n) === '' ? '—' : moyenne(n) + '/20') + '</td>' +
+      '<td><button data-a="p-detail" data-i="' + PROF.etudiants.indexOf(et) + '">Ouvrir</button></td></tr>';
   });
-  $('#profZone').innerHTML=h+'</table></div>';
+  $('#pZone').innerHTML = h + '</table></div>';
 }
-function profDetail(i){
-  var et=PROF.etudiants[i],n=et.notes||{},E=et.etat||{},L=E.lecons||{};
-  var h='<div class="ctl"><button data-a="prof-retour">← Liste</button><b style="font-size:1.1rem">'+esc(et.prenom+' '+et.nom)+'</b></div>';
-  h+='<h3>Leçons</h3>';
-  [1,2].forEach(function(nv){
-    h+='<div class="card"><b>'+esc(NOMS[nv])+'</b>';
-    if(!PROF.lecons[nv].length)h+='<p class="msg">Aucune leçon.</p>';
-    PROF.lecons[nv].forEach(function(l){
-      h+='<div class="ligne"><span>'+esc(l.titre)+'</span><span class="etoiles" style="margin:0">'+(L[l.id]!==undefined?etoiles(L[l.id]):'<span class="msg">—</span>')+'</span></div>';
+function pDetail(i){
+  var et = PROF.etudiants[i], n = et.notes || {}, E = et.etat || {}, L = E.lecons || {};
+  var h = '<div class="ctl"><button data-a="p-retour">← Liste</button><b style="font-size:1.1rem">' + esc(et.prenom + ' ' + et.nom) + '</b></div>';
+  [1, 2].forEach(function(nv){
+    h += '<div class="card"><h3>' + LIBELLE[nv] + '</h3>';
+    if (!PROF.lecons[nv] || !PROF.lecons[nv].length) h += '<p class="msg">Aucune leçon.</p>';
+    (PROF.lecons[nv] || []).forEach(function(l){
+      h += '<div class="ligne"><span>' + esc(l.titre) + '</span>' + (L[l.id] !== undefined ? etoiles(L[l.id]) : '<span class="msg">—</span>') + '</div>';
     });
-    h+='</div>';
+    h += '</div>';
   });
-  h+='<h3>Enregistrements reçus</h3>';
-  var vus={},dern=[];
-  (et.envois||[]).slice().sort(function(a,b){return b.date-a.date}).forEach(function(e){if(!vus[e.exId]){vus[e.exId]=1;dern.push(e)}});
-  if(!dern.length)h+='<p class="msg">Aucun envoi.</p>';
+  h += '<div class="card"><h3>Enregistrements reçus (cartes sans modèle)</h3>';
+  var vus = {}, dern = (et.envois || []).slice().sort(function(a, b){ return b.date - a.date });
+  dern = dern.filter(function(e){ if (vus[e.id]) return false; vus[e.id] = 1; return true });
+  if (!dern.length) h += '<p class="msg">Aucun envoi.</p>';
   dern.forEach(function(e){
-    h+='<div class="ctl"><span><b>N'+esc(e.niveau)+'</b> — 🎙 '+esc(e.titre)+' <span class="msg">('+dateCourte(e.date)+')</span></span>'+
-      '<button data-a="prof-play" data-fid="'+esc(e.id)+'">▶ Écouter</button>'+
-      (e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">Ouvrir dans Drive</a>':'')+'</div>';
+    h += '<div class="ligne"><span><b>N' + esc(e.niveau) + '</b> · ' + esc(e.titre) + ' <span class="msg">(' + dateCourte(e.date) + ')</span></span>' +
+      '<button data-a="p-play" data-fid="' + esc(e.id) + '">▶ Écouter</button></div>';
   });
-  h+='<audio controls id="profAud" hidden></audio><div class="msg" id="profAudMsg"></div>';
-  h+='<h3>Notes (sur 20)</h3><div class="grille">'+
-    '<label>'+esc(NOMS[1])+'<input type="number" min="0" max="20" step="0.5" id="n1" value="'+esc(n.n1==null?'':n.n1)+'"></label>'+
-    '<label>'+esc(NOMS[2])+'<input type="number" min="0" max="20" step="0.5" id="n2" value="'+esc(n.n2==null?'':n.n2)+'"></label></div>'+
-    '<label>Commentaire pour l\'étudiant<textarea id="nComm">'+esc(n.comm||'')+'</textarea></label>'+
-    '<div class="ctl"><button class="primaire" data-a="prof-note" data-i="'+i+'">Enregistrer les notes</button><button data-a="prof-reset" data-i="'+i+'">Réinitialiser son mot de passe</button><button data-a="prof-suppr" data-i="'+i+'" style="color:var(--err);border-color:var(--err)">🗑 Supprimer l\'étudiant</button><span class="msg" id="noteMsg"></span></div>';
-  $('#profZone').innerHTML=h;
+  h += '<audio controls id="pAud" hidden></audio><p class="msg" id="pAudMsg"></p></div>';
+  h += '<div class="card"><h3>Notes (sur 20)</h3><div class="grille">' +
+    '<label>' + LIBELLE[1] + '<input type="number" min="0" max="20" step="0.5" id="n1" value="' + esc(n.n1 == null ? '' : n.n1) + '"></label>' +
+    '<label>' + LIBELLE[2] + '<input type="number" min="0" max="20" step="0.5" id="n2" value="' + esc(n.n2 == null ? '' : n.n2) + '"></label></div>' +
+    '<label>Commentaire pour l\'étudiant<textarea id="nComm">' + esc(n.comm || '') + '</textarea></label>' +
+    '<div class="ctl"><button class="primaire" data-a="p-note" data-i="' + i + '">Enregistrer les notes</button>' +
+    '<button data-a="p-reset" data-i="' + i + '">Réinitialiser son mot de passe</button>' +
+    '<button class="rouge" data-a="p-suppr" data-i="' + i + '">🗑 Supprimer l\'étudiant</button><span class="msg" id="noteMsg"></span></div></div>';
+  $('#pZone').innerHTML = h;
 }
-function profNote(i){
-  var et=PROF.etudiants[i],notes={n1:$('#n1').value,n2:$('#n2').value,comm:$('#nComm').value};
-  $('#noteMsg').textContent='Enregistrement…';
-  post({action:'prof_note',mdp:PROF.mdp,nom:et.nom,prenom:et.prenom,notes:notes})
-    .then(function(){et.notes=notes;$('#noteMsg').textContent='✔ Notes enregistrées (moyenne : '+(moyenne(notes)===''?'—':moyenne(notes)+'/20')+')'})
-    .catch(function(e){$('#noteMsg').textContent='⚠ '+e.message});
+function pNote(i){
+  var et = PROF.etudiants[i], notes = { n1: $('#n1').value, n2: $('#n2').value, comm: $('#nComm').value };
+  $('#noteMsg').textContent = 'Enregistrement…';
+  appel({ action: 'prof_note', mdp: PROF.mdp, nom: et.nom, prenom: et.prenom, notes: notes })
+    .then(function(){ et.notes = notes; $('#noteMsg').textContent = '✔ Notes enregistrées (moyenne : ' + (moyenne(notes) === '' ? '—' : moyenne(notes) + '/20') + ')' })
+    .catch(function(e){ $('#noteMsg').textContent = '⚠ ' + e.message });
 }
-function profReset(i){
-  var et=PROF.etudiants[i];
-  if(!confirm('Réinitialiser le mot de passe de '+et.prenom+' '+et.nom+' ? Il en choisira un nouveau à sa prochaine connexion.'))return;
-  post({action:'prof_reset',mdp:PROF.mdp,nom:et.nom,prenom:et.prenom})
-    .then(function(){$('#noteMsg').textContent='✔ Mot de passe réinitialisé'})
-    .catch(function(e){$('#noteMsg').textContent='⚠ '+e.message});
+function pRecharge(){ return pCharge(PROF.mdp).then(pAccueil).catch(function(e){ alert(e.message) }) }
+function pPlay(fid){
+  var au = $('#pAud'), m = $('#pAudMsg');
+  m.textContent = 'Chargement de l\'enregistrement…';
+  appel({ action: 'prof_audio', mdp: PROF.mdp, id: fid }).then(function(j){
+    m.textContent = '';
+    au.src = URL.createObjectURL(b64Blob(j.data, j.mime)); au.hidden = false; au.play().catch(function(){});
+  }).catch(function(e){ m.textContent = '⚠ ' + e.message });
 }
-function profSupprime(i){
-  var et=PROF.etudiants[i];
-  var r=prompt('Supprimer définitivement le compte, la progression, les envois et les notes de '+et.prenom+' '+et.nom+' ?\nTapez SUPPRIMER pour confirmer.');
-  if(r!=='SUPPRIMER')return;
-  $('#noteMsg').textContent='Suppression…';
-  post({action:'prof_supprime',mdp:PROF.mdp,nom:et.nom,prenom:et.prenom})
-    .then(function(){return profCharge(PROF.mdp)}).then(function(){profListe();alert('Étudiant supprimé.')})
-    .catch(function(e){var m=$('#noteMsg');if(m)m.textContent='⚠ '+e.message;else alert(e.message)});
-}
-function profPlay(fid){
-  var au=$('#profAud'),m=$('#profAudMsg');
-  var joue=function(u){au.src=u;au.hidden=false;au.play().catch(function(){})};
-  if(profAudioCache[fid]){joue(profAudioCache[fid]);return}
-  m.textContent='Chargement de l\'enregistrement…';
-  post({action:'prof_audio',mdp:PROF.mdp,id:fid}).then(function(j){
-    profAudioCache[fid]=URL.createObjectURL(b64Blob(j.data,j.mime));m.textContent='';joue(profAudioCache[fid]);
-  }).catch(function(e){m.textContent='⚠ '+e.message});
-}
-function profCsv(){
-  var lignes=[['Nom','Prénom',NOMS[1],NOMS[2],'Moyenne','Commentaire']];
+function pCsv(){
+  var lignes = [['Nom', 'Prénom', LIBELLE[1], LIBELLE[2], 'Moyenne', 'Commentaire']];
   PROF.etudiants.forEach(function(et){
-    var n=et.notes||{};
-    lignes.push([et.nom,et.prenom,n.n1||'',n.n2||'',moyenne(n),n.comm||'']);
+    var n = et.notes || {};
+    lignes.push([et.nom, et.prenom, n.n1 || '', n.n2 || '', moyenne(n), n.comm || '']);
   });
-  var csv='\ufeff'+lignes.map(function(l){return l.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a.download='notes_labo_reo.csv';document.body.appendChild(a);a.click();a.remove();
+  var csv = '\ufeff' + lignes.map(function(l){ return l.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"' }).join(';') }).join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'notes_piirou.csv';
+  document.body.appendChild(a); a.click(); a.remove();
 }
-
-/* ---------- Clics et saisies ---------- */
-document.addEventListener('input',function(ev){
-  var t=ev.target;
-  if(t&&t.id==='saisie'){var v=$('[data-a=run-verif]');if(v&&RUN&&!RUN.verifie)v.disabled=!t.value.trim()}
-});
-document.addEventListener('keydown',function(ev){
-  if(ev.key!=='Enter'||!RUN)return;
-  var t=ev.target;
-  if(t&&t.id==='saisie'){ev.preventDefault();if(RUN.verifie)suite();else verifie()}
-});
-document.addEventListener('click',function(ev){
-  var m=$('#menu');
-  if(m&&!m.hidden&&!ev.target.closest('.menu,[data-a=menu]'))m.hidden=true;
-  var b=ev.target.closest('[data-a],[data-onglet]');if(!b)return;
-  if(b.dataset.onglet){if(S)montreOnglet(b.dataset.onglet);return}
-  var a=b.dataset.a;
-  switch(a){
-    case 'menu':$('#menu').hidden=!$('#menu').hidden;return;
-    case 'chg':ev.preventDefault();if(RUN)return;ecranConnexion();return;
-    case 'chgmdp':ev.preventDefault();$('#menu').hidden=true;changeMdp();return;
-    case 'lecon':ouvreLecon(+b.dataset.n,+b.dataset.i);return;
-    case 'ferme-feuille':fermeFeuille();return;
-    case 'demarre-lecon':fermeFeuille();lanceLecon(+b.dataset.n,+b.dataset.i);return;
-    case 'reviser':lanceRevision(false);return;
-    case 'reviser-libre':lanceRevision(true);return;
-    case 'run-quitter':quitte();return;
-    case 'run-suite':suite();return;
-    case 'run-verif':verifie();return;
-    case 'run-note':noteFlip(b.dataset.ok==='1');return;
-    case 'run-fermer':fermeRunner();montreOnglet(S.onglet);return;
-    case 'choix':choisit(b);return;
-    case 'flip':retourne(b);return;
-    case 'car':insereCar(b);return;
-    case 'car-maj':basculeMaj();return;
-    case 'son':jouerSon(b);return;
-    case 'o-rec':oDemarre();return;
-    case 'a-rec':aDemarre();return;
-    case 'a-stop':aArrete();return;
-    case 'a-note':aNote();return;
-    case 'a-corrige':aCorrige(b);return;
-    case 'a-reessaie':aReessaie();return;
-    case 'a-valide':aFin(true);return;
-    case 'a-passe':aFin(false);return;
-    case 'o-stop':oArrete();return;
-    case 'o-send':oEnvoie();return;
-    case 'prof-entrer':profEntrer();return;
-    case 'prof-detail':profDetail(+b.dataset.i);return;
-    case 'prof-retour':profListe();return;
-    case 'prof-note':profNote(+b.dataset.i);return;
-    case 'prof-play':profPlay(b.dataset.fid);return;
-    case 'prof-reset':profReset(+b.dataset.i);return;
-    case 'prof-suppr':profSupprime(+b.dataset.i);return;
-    case 'prof-csv':profCsv();return;
-    case 'prof-refresh':profCharge(PROF.mdp).then(profAccueil).catch(function(e){alert(e.message)});return;
+function pAction(a, b){
+  var d = b.dataset;
+  if (a === 'p-vue') { VUE = d.v; return pAccueil() }
+  if (a === 'p-ajout') return pAjoute([{ nom: $('#iNom').value.trim(), prenom: $('#iPrenom').value.trim() }]);
+  if (a === 'p-ajouts') return pAjoute(lisListe($('#iListe').value));
+  if (a === 'p-retirer') {
+    if (!confirm('Retirer ' + d.prenom + ' ' + d.nom + ' de la liste ? Son accès est bloqué, ses travaux sont conservés.')) return;
+    return appel({ action: 'prof_desinscrire', mdp: PROF.mdp, nom: d.nom, prenom: d.prenom }).then(pRecharge).catch(function(e){ alert(e.message) });
   }
-  if(/^prof-(vue|ajouts?|retirer|mdp|code|copier)$/.test(a))actionInscrits(a,b);
+  if (a === 'p-mdp' || a === 'p-reset') {
+    var et = a === 'p-reset' ? PROF.etudiants[+d.i] : { nom: d.nom, prenom: d.prenom };
+    if (!confirm('Réinitialiser le mot de passe de ' + et.prenom + ' ' + et.nom + ' ? Il en choisira un nouveau avec le code de classe.')) return;
+    return appel({ action: 'prof_reset', mdp: PROF.mdp, nom: et.nom, prenom: et.prenom }).then(function(){
+      if ($('#noteMsg')) $('#noteMsg').textContent = '✔ Mot de passe réinitialisé';
+      else pRecharge();
+    }).catch(function(e){ alert(e.message) });
+  }
+  if (a === 'p-code') {
+    if (!confirm('Créer un nouveau code de classe ? L\'ancien ne fonctionnera plus pour les premières connexions.')) return;
+    return appel({ action: 'prof_code', mdp: PROF.mdp }).then(function(j){ PROF.code = j.codeClasse; pAccueil() }).catch(function(e){ alert(e.message) });
+  }
+  if (a === 'p-copier') {
+    var t = TITRE + '\n' + location.origin + location.pathname + '\nCode de classe : ' + PROF.code +
+      '\nCliquez sur « Première connexion », puis choisissez votre mot de passe.';
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $('#pInfo').textContent = '✔ Message copié' }, function(){ prompt('Copiez ce message :', t) });
+    else prompt('Copiez ce message :', t);
+    return;
+  }
+  if (a === 'p-detail') return pDetail(+d.i);
+  if (a === 'p-retour') return pAccueil();
+  if (a === 'p-note') return pNote(+d.i);
+  if (a === 'p-play') return pPlay(d.fid);
+  if (a === 'p-csv') return pCsv();
+  if (a === 'p-suppr') {
+    var e2 = PROF.etudiants[+d.i];
+    var r = prompt('Supprimer définitivement le compte, la progression, les envois et les notes de ' + e2.prenom + ' ' + e2.nom + ' ?\nTapez SUPPRIMER pour confirmer.');
+    if (r !== 'SUPPRIMER') return;
+    return appel({ action: 'prof_supprime', mdp: PROF.mdp, nom: e2.nom, prenom: e2.prenom })
+      .then(function(){ return pCharge(PROF.mdp) }).then(function(){ pAccueil(); alert('Étudiant supprimé.') })
+      .catch(function(e){ alert(e.message) });
+  }
+  if (a === 'p-refresh') return pRecharge();
+}
+function pAjoute(liste){
+  var m = $('#iMsg');
+  if (!liste.length || liste.some(function(x){ return !x.nom || !x.prenom })) { m.textContent = 'Chaque étudiant doit avoir un nom et un prénom.'; return }
+  m.textContent = 'Ajout en cours…';
+  appel({ action: 'prof_inscrire', mdp: PROF.mdp, eleves: liste }).then(function(j){
+    return pCharge(PROF.mdp).then(function(){ pAccueil(); $('#iMsg').textContent = '✔ ' + j.ajoutes + ' étudiant(s) ajouté(s)' });
+  }).catch(function(e){ m.textContent = '⚠ ' + e.message });
+}
+function lisListe(t){
+  return t.split('\n').map(function(l){ return l.trim() }).filter(Boolean).map(function(l){
+    var p = l.split(/[;,\t]/);
+    if (p.length < 2) { var m = l.split(/\s+/); p = [m.shift(), m.join(' ')] }
+    return { nom: p[0].trim(), prenom: p[1].trim() };
+  });
+}
+ 
+/* ==================== ÉVÉNEMENTS ==================== */
+document.addEventListener('click', function(ev){
+  var m = $('#menu');
+  if (m && !m.hidden && !ev.target.closest('.menu,[data-a=menu]')) m.hidden = true;
+  var b = ev.target.closest('[data-a],[data-onglet]');
+  if (!b) return;
+  if (b.dataset.onglet) { if (S) montreOnglet(b.dataset.onglet); return }
+  var a = b.dataset.a;
+  if (a.indexOf('p-') === 0) return pAction(a, b);
+  switch (a) {
+    case 'menu': $('#menu').hidden = !$('#menu').hidden; return;
+    case 'mdp': $('#menu').hidden = true; changeMdp(); return;
+    case 'deco': deconnexion(); return;
+    case 'lecon': ouvreLecon(+b.dataset.n, +b.dataset.i); return;
+    case 'ferme-feuille': fermeFeuille(); return;
+    case 'demarre-lecon': fermeFeuille(); lanceLecon(+b.dataset.n, +b.dataset.i); return;
+    case 'reviser': lanceRevision(false); return;
+    case 'reviser-libre': lanceRevision(true); return;
+    case 'quitte': quitte(); return;
+    case 'run-fermer': fermeRunner(); montreOnglet(S.onglet); return;
+    case 'rec': enregistre(); return;
+    case 'stop': arreteEnregistrement(); return;
+    case 'verso': verso(); return;
+    case 'reessaie': reessaie(); return;
+    case 'continue': termineCarte(b.dataset.ok === '1'); return;
+    case 'son': jouerSon(b); return;
+  }
 });
-
-/* ---------- Démarrage ---------- */
-ecranConnexion();
+ 
+/* ==================== DÉMARRAGE ==================== */
+window.addEventListener('error', function(ev){
+  var b = document.getElementById('erreurJs');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'erreurJs';
+    b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;background:#b91c1c;color:#fff;padding:8px 12px;font:14px sans-serif;z-index:99';
+    document.body.appendChild(b);
+  }
+  b.textContent = 'Erreur : ' + (ev.message || 'inconnue') + ' (ligne ' + (ev.lineno || '?') + ')';
+});
+ 
+reprise();
 })();
 </script>
 </body>
 </html>
+ 
