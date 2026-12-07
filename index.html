@@ -377,7 +377,7 @@ function prepare(c){
     (o.textes || []).forEach(function(t){
       var l = { id: t.id, niv: n, titre: t.titre, texte: t.texte || '', cartes: [] };
       (t.cartes || []).forEach(function(k){
-        var cc = { a: k.a, t: k.t, type: k.type || 'lecture', img: k.img || '', son: k.son || '', niv: n, lec: t.id,
+        vvar cc = { a: k.a, t: k.t, type: k.type || 'lecture', img: k.img || '', son: k.son || '', sonNom: k.sonNom || '', niv: n, lec: t.id,
           k: t.id + ':' + h36(k.a + '|' + k.t) };
         l.cartes.push(cc); ALL.push(cc);
       });
@@ -729,9 +729,14 @@ function verso(){
       '<div class="valid ' + (res.pass ? 'ok' : 'ko') + '">' + (res.pass ? '✔ Validée' : '✖ Non validée (seuil ' + SEUIL[c.niv] + ' %)') + '</div>';
     if (res.detail) h += '<div class="detail">Intonation ' + res.detail.intonation + ' · Rythme ' + res.detail.rythme + ' · Accentuation ' + res.detail.accent + '</div>';
     h += '</div>';
-  } else if (!c.son) {
-    h += '<div class="resultat"><p class="msg">Pas de modèle enregistré pour cette carte : votre enregistrement a été transmis à votre enseignant.</p></div>';
+   } else if (!c.son) {
+    h += '<div class="resultat"><p class="msg">' +
+      (c.sonNom
+        ? 'Modèle introuvable dans Drive : « ' + esc(c.sonNom) + ' ». Placez ce fichier dans Niveau ' + c.niv + ' / Audio, avec exactement ce nom.'
+        : 'Aucun modèle indiqué pour cette carte (la ligne n\'a pas de SON=nom.mp3 dans exercices.txt).') +
+      ' Votre enregistrement a été transmis à votre enseignant.</p></div>';
   }
+
   $('#rCorps').innerHTML = h;
   $('#rCorps').scrollTop = 0;
   chargeImages($('#rCorps'));
