@@ -198,9 +198,16 @@ var imgCache = {}, sonCache = {}, AU_EN_COURS = null;
  
 function appel(o){
   if (API.indexOf('https://') !== 0) return Promise.reject(new Error('Adresse de l\'application non renseignée dans index.html'));
-  return fetch(API, { method: 'POST', body: JSON.stringify(o) })
-    .then(function(r){ if (!r.ok) throw new Error('Serveur injoignable (code ' + r.status + ')'); return r.json() })
-    .then(function(j){ if (j.erreur) throw new Error(j.erreur); return j });
+  var ctl = window.AbortController ? new AbortController() : null;
+  var to = setTimeout(function(){ if (ctl) ctl.abort() }, 60000);
+  return fetch(API, { method: 'POST', body: JSON.stringify(o), signal: ctl ? ctl.signal : undefined })
+    .then(function(r){ clearTimeout(to); if (!r.ok) throw new Error('Serveur injoignable (code ' + r.status + ')'); return r.text() },
+      function(e){ clearTimeout(to); throw new Error(e && e.name === 'AbortError' ? 'Le serveur met trop de temps à répondre : réessayez.' : 'Connexion impossible avec le serveur.') })
+    .then(function(t){
+      var j; try { j = JSON.parse(t) } catch (e) { throw new Error('Réponse inattendue du serveur : vérifiez le déploiement Apps Script (accès « Tout le monde ») et publiez une nouvelle version.') }
+      if (j.erreur) throw new Error(j.erreur);
+      return j;
+    });
 }
 // Chaque requête élève envoie soit le jeton de session, soit le mot de passe saisi
 function auth(o){
@@ -290,40 +297,28 @@ function champ(id, lib, type, ac, val){
 }
 function ecranConnexion(msg, pre){
   pre = pre || {};
-  var neuf = !!pre.neuf, memo = pre.memo !== false;
+  var memo = pre.memo !== false;
   USER = null; S = null;
   fermeRunner(); fermeFeuille();
   document.body.classList.add('sansnav');
   $('#app').innerHTML = '<div class="login"><div class="marque" style="color:var(--or);margin-bottom:8px">Piirou</div><h1>' + TITRE + '</h1>' +
-    '<p class="msg">' + (neuf ? '<b>Première connexion</b> : saisissez le code de classe, puis choisissez votre mot de passe.' : 'Entrez votre nom, votre prénom et votre mot de passe.') + '</p>' +
+    '<p class="msg">Entrez votre nom, votre prénom et le code PIN donné par votre enseignant.</p>' +
     champ('lNom', 'Nom', 'text', 'family-name', pre.nom) +
     champ('lPrenom', 'Prénom', 'text', 'given-name', pre.prenom) +
-    (neuf ? champ('lClasse', 'Code de classe') + champ('lPin', 'Mot de passe (4 caractères minimum)', 'password', 'new-password') + champ('lPin2', 'Confirmez le mot de passe', 'password', 'new-password')
-          : champ('lPin', 'Mot de passe', 'password', 'current-password')) +
+    '<label>Code PIN<input id="lPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="30"></label>' +
     '<label class="memo"><input type="checkbox" id="lMemo"' + (memo ? ' checked' : '') + '> Se souvenir de moi sur cet appareil (30 jours)</label>' +
-    '<button type="button" class="primaire" id="lBtn">' + (neuf ? 'Créer mon accès' : 'Entrer') + '</button>' +
+    '<button type="button" class="primaire" id="lBtn">Entrer</button>' +
     '<p class="msg" id="lMsg" style="color:var(--err);min-height:1.2em">' + esc(msg || '') + '</p>' +
-    '<button type="button" class="lien" id="lBascule">' + (neuf ? '← J\'ai déjà un mot de passe' : 'Première connexion ? Cliquez ici') + '</button>' +
     '<div><button type="button" class="lien" id="lProf">🔒 Espace enseignant formateur</button></div></div>' + PIED;
- 
   function msgErr(t){ $('#lMsg').textContent = t }
   function valide(){
     var u = { nom: $('#lNom').value.trim(), prenom: $('#lPrenom').value.trim(), pin: $('#lPin').value.trim() };
     if (!u.nom || !u.prenom) return msgErr('Veuillez remplir le nom et le prénom.');
-    if (u.pin.length < 4) return msgErr('Le mot de passe doit contenir au moins 4 caractères.');
-    var classe = '';
-    if (neuf) {
-      classe = $('#lClasse').value.trim();
-      if (!classe) return msgErr('Saisissez le code de classe.');
-      if (u.pin !== $('#lPin2').value.trim()) return msgErr('Les deux mots de passe ne correspondent pas.');
-    }
-    connecte(u, neuf, classe, $('#lMemo').checked);
+    if (u.pin.length < 4) return msgErr('Le code PIN doit contenir au moins 4 chiffres.');
+    connecte(u, false, '', $('#lMemo').checked);
   }
   $('#lBtn').onclick = valide;
   $$('.login input').forEach(function(i){ i.addEventListener('keydown', function(e){ if (e.key === 'Enter') valide() }) });
-  $('#lBascule').onclick = function(){
-    ecranConnexion('', { nom: $('#lNom').value.trim(), prenom: $('#lPrenom').value.trim(), neuf: !neuf, memo: $('#lMemo').checked });
-  };
   $('#lProf').onclick = ecranProf;
 }
  
@@ -336,7 +331,7 @@ function connecte(u, neuf, classe, memo){
     .then(function(j){
       if (j.nouveau) {
         USER = null;
-        ecranConnexion('Aucun accès pour ce nom : choisissez « Première connexion ».', { nom: u.nom, prenom: u.prenom, neuf: true, memo: memo });
+        ecranConnexion('Aucun code PIN pour ce nom : demandez-le à votre enseignant.', { nom: u.nom, prenom: u.prenom, memo: memo });
         return;
       }
       USER.token = j.token || null;
@@ -458,7 +453,7 @@ function demarre(){
     '<div class="stats"><span id="hSerie">🔥 0</span><span id="hXp">⭐ 0</span><button data-a="menu" aria-label="Menu">☰</button></div></div>' +
     '<div class="objectif"><div class="barre"><i id="hObj"></i></div><span id="hObjT" class="etat"></span><span id="etat" class="etat"></span></div>' +
     '<div class="menu" id="menu" hidden><b>' + esc(USER.prenom + ' ' + USER.nom) + '</b>' +
-    '<button class="lien" data-a="mdp">Changer mon mot de passe</button>' +
+    '<button class="lien" data-a="mdp">Changer mon code PIN</button>' +
     '<button class="lien" data-a="deco">Se déconnecter</button></div></header>' +
     (NOTES ? bandeauNote() : '') +
     '<main id="vue"></main>' +
@@ -760,6 +755,13 @@ function reessaie(){
 function termineCarte(passe){
   var it = RUN.it, c = it.c, premier = passe && it.tent === 1;
   noteCarte(c, premier);
+  S.tot = S.tot || [0, 0]; S.tot[0]++; if (premier) S.tot[1]++;
+  if (!premier) {
+    S.ech = S.ech || {};
+    var ee = S.ech[c.k] || [0, c.a]; ee[0]++; S.ech[c.k] = ee;
+    var ks = Object.keys(S.ech);
+    if (ks.length > 60) { ks.sort(function(a, b){ return S.ech[a][0] - S.ech[b][0] }); delete S.ech[ks[0]]; }
+  }
   if (passe) RUN.bons++;
   if (!premier) RUN.err++;
   RUN.file.shift();
@@ -1001,16 +1003,16 @@ function similarite(A, B){
  
 /* ==================== MOT DE PASSE ==================== */
 function changeMdp(){
-  var n = prompt('Nouveau mot de passe (4 à 30 caractères) :'); if (n === null) return;
+  var n = prompt('Nouveau code PIN (4 à 6 chiffres) :'); if (n === null) return;
   n = n.trim();
-  if (n.length < 4 || n.length > 30) return alert('Le mot de passe doit contenir 4 à 30 caractères.');
-  if ((prompt('Confirmez le nouveau mot de passe :') || '').trim() !== n) return alert('Les deux saisies ne correspondent pas.');
+  if (!/^\d{4,6}$/.test(n)) return alert('Le code PIN doit contenir 4 à 6 chiffres.');
+  if ((prompt('Confirmez le nouveau code PIN :') || '').trim() !== n) return alert('Les deux saisies ne correspondent pas.');
   auth({ action: 'change_mdp', nouveau: n, memoriser: MEMO })
     .then(function(j){
       USER.pin = n;
       USER.token = j.token || null;
       enregistreLocal();
-      alert('Mot de passe modifié.');
+      alert('Code PIN modifié.');
     })
     .catch(function(e){ alert(e.message) });
 }
@@ -1032,24 +1034,29 @@ function ecranProf(){
 }
 function pCharge(mdp){
   return appel({ action: 'prof_liste', mdp: mdp }).then(function(r){
-    PROF = { mdp: mdp, etudiants: r.etudiants || [], code: r.codeClasse || '', lecons: r.lecons || { 1: [], 2: [] },
-      manquants: r.manquants || [] };
+    PROF = { mdp: mdp, etudiants: r.etudiants || [], code: r.codeClasse || '', lecons: (PROF && PROF.lecons) || { 1: [], 2: [] },
+      manquants: (PROF && PROF.manquants) || [] };
   });
 }
 function pEntrer(){
   $('#pMsg').textContent = 'Chargement…';
   pCharge($('#pMdp').value).then(function(){
-    $('#pLogin').hidden = true; VUE = 'inscrits'; pAccueil();
+    $('#pLogin').hidden = true; VUE = 'inscrits'; pAccueil(); pChargeLecons();
   }).catch(function(e){ $('#pMsg').textContent = '⚠ ' + e.message });
 }
-function pAccueil(){ if (VUE === 'suivi') pSuivi(); else pInscrits() }
+function pChargeLecons(){
+  appel({ action: 'prof_lecons', mdp: PROF.mdp }).then(function(r){
+    if (!PROF) return;
+    PROF.lecons = r.lecons || { 1: [], 2: [] };
+    PROF.manquants = r.manquants || [];
+    if (!PROF.detail) pAccueil();
+  }).catch(function(){});
+}
+function pAccueil(){ PROF.detail = false; if (VUE === 'suivi') pSuivi(); else pInscrits() }
 function pEntete(){
   var nb = PROF.etudiants.length, avec = PROF.etudiants.filter(function(e){ return e.compte }).length;
   var manq = PROF.manquants.length ? '<p class="msg" style="color:var(--err)">Dossier introuvable dans Drive : ' + esc(PROF.manquants.join(', ')) + '</p>' : '';
   return manq +
-    '<div class="card"><h3>🔑 Code de classe</h3><div class="grand">' + esc(PROF.code) + '</div>' +
-    '<div class="ctl"><button class="primaire" data-a="p-copier">📋 Copier le message d\'invitation</button>' +
-    '<button data-a="p-code">↻ Nouveau code</button><span class="msg" id="pInfo"></span></div></div>' +
     '<div class="ctl"><button data-a="p-vue" data-v="inscrits" class="' + (VUE === 'inscrits' ? 'primaire' : '') + '">👥 Étudiants inscrits (' + nb + ', ' + avec + ' avec accès)</button>' +
     '<button data-a="p-vue" data-v="suivi" class="' + (VUE === 'suivi' ? 'primaire' : '') + '">📝 Suivi et notes</button>' +
     '<button data-a="p-refresh">↻ Actualiser</button></div>';
@@ -1065,10 +1072,11 @@ function pInscrits(){
   if (!l.length) h += '<p class="msg">Aucun inscrit pour le moment.</p>';
   l.forEach(function(x){
     h += '<div class="ligne" data-nom="' + esc(x.nom + ' ' + x.prenom) + '"><span><b>' + esc(x.nom) + '</b> ' + esc(x.prenom) +
-      '<br><span class="msg">' + (x.compte ? '✔ accès créé' : '○ pas encore connecté') + '</span></span>' +
+      '<br><span class="msg">' + (x.actif === false ? '⛔ compte désactivé' : (x.compte ? '✔ PIN créé' : '○ pas de PIN')) + '</span></span>' +
       '<span class="ctl" style="margin:0">' +
       (x.compte ? '<button data-a="p-detail" data-i="' + PROF.etudiants.indexOf(x) + '">Ouvrir</button>' : '') +
-      (x.compte ? '<button data-a="p-mdp" data-nom="' + esc(x.nom) + '" data-prenom="' + esc(x.prenom) + '" title="Réinitialiser le mot de passe">🔑</button>' : '') +
+      '<button data-a="p-pin" data-nom="' + esc(x.nom) + '" data-prenom="' + esc(x.prenom) + '" title="Créer ou changer le code PIN">🔑 PIN</button>' +
+      '<button data-a="p-actif" data-actif="' + (x.actif === false ? '1' : '0') + '" data-nom="' + esc(x.nom) + '" data-prenom="' + esc(x.prenom) + '">' + (x.actif === false ? 'Réactiver' : 'Désactiver') + '</button>' +
       '<button class="rouge" data-a="p-retirer" data-nom="' + esc(x.nom) + '" data-prenom="' + esc(x.prenom) + '">Retirer</button></span></div>';
   });
   $('#pZone').innerHTML = h + '</div>';
@@ -1082,7 +1090,7 @@ function pStats(et){
   [1, 2].forEach(function(n){ (PROF.lecons[n] || []).forEach(function(l){ if (L[l.id] !== undefined) r[n]++ }) });
   Object.keys(C).forEach(function(k){ vues++; if (C[k][0] >= 5) maitr++ });
   var serie = (E.serie && E.serie.j >= auj() - 1) ? E.serie.n : 0;
-  return { l: r, vues: vues, maitr: maitr, xp: E.xp || 0, serie: serie };
+  return { l: r, vues: vues, maitr: maitr, xp: E.xp || 0, serie: serie, taux: (E.tot && E.tot[0]) ? Math.round(100 * E.tot[1] / E.tot[0]) : null };
 }
 function moyenne(n){
   var s = 0, k = 0;
@@ -1092,18 +1100,28 @@ function moyenne(n){
 function pSuivi(){
   var l = PROF.etudiants.slice().sort(function(a, b){ return (a.nom + a.prenom).localeCompare(b.nom + b.prenom, 'fr') });
   var h = pEntete() + '<div class="ctl"><b>' + l.length + ' étudiant(s)</b><button data-a="p-csv">Exporter les notes (CSV)</button></div><div class="defile"><table>' +
-    '<tr><th>Étudiant</th><th>' + LIBELLE[1] + '</th><th>' + LIBELLE[2] + '</th><th>Cartes maîtrisées</th><th>Points</th><th>Série</th><th>Dernière activité</th><th>Moyenne</th><th></th></tr>';
+    '<tr><th>Étudiant</th><th>' + LIBELLE[1] + '</th><th>' + LIBELLE[2] + '</th><th>Cartes maîtrisées</th><th>Réussite</th><th>Points</th><th>Série</th><th>Dernière activité</th><th>Moyenne</th><th></th></tr>';
   l.forEach(function(et){
     var s = pStats(et), n = et.notes || {};
     h += '<tr><td>' + esc(et.nom + ' ' + et.prenom) + '</td>' +
       '<td>' + s.l[1] + '/' + (PROF.lecons[1] || []).length + '</td><td>' + s.l[2] + '/' + (PROF.lecons[2] || []).length + '</td>' +
-      '<td>' + s.maitr + '/' + s.vues + '</td><td>' + s.xp + '</td><td>🔥 ' + s.serie + '</td>' +
+      '<td>' + s.maitr + '/' + s.vues + '</td><td>' + (s.taux === null ? '—' : s.taux + ' %') + '</td><td>' + s.xp + '</td><td>🔥 ' + s.serie + '</td>' +
       '<td>' + (et.maj ? dateCourte(et.maj) : '—') + '</td><td>' + (moyenne(n) === '' ? '—' : moyenne(n) + '/20') + '</td>' +
       '<td><button data-a="p-detail" data-i="' + PROF.etudiants.indexOf(et) + '">Ouvrir</button></td></tr>';
   });
   $('#pZone').innerHTML = h + '</table></div>';
 }
+function pSuiviCard(et){
+  var E = et.etat || {}, s = pStats(et);
+  var niveau = s.l[2] > 0 ? LIBELLE[2] : (s.l[1] > 0 ? LIBELLE[1] : 'Pas encore commencé');
+  var dur = Object.keys(E.ech || {}).map(function(k){ return E.ech[k] }).sort(function(a, b){ return b[0] - a[0] }).slice(0, 8);
+  return '<div class="card"><h3>Suivi pédagogique</h3><div class="grille3"><div><b>' + (s.taux === null ? '—' : s.taux + ' %') + '</b>réussite 1er essai</div>' +
+    '<div><b>' + s.maitr + '/' + s.vues + '</b>cartes maîtrisées</div><div><b>' + s.xp + '</b>points</div></div>' +
+    '<p>Niveau actuel : <b>' + esc(niveau) + '</b></p><p class="msg">Mots les plus difficiles (nombre d\'échecs) :</p>' +
+    (dur.length ? '<div class="puces">' + dur.map(function(w){ return '<span>' + esc(w[1]) + ' ×' + w[0] + '</span>' }).join('') + '</div>' : '<p class="msg">Aucune difficulté enregistrée pour le moment.</p>') + '</div>';
+}
 function pDetail(i){
+  PROF.detail = true;
   var et = PROF.etudiants[i], n = et.notes || {}, E = et.etat || {}, L = E.lecons || {};
   var h = '<div class="ctl"><button data-a="p-retour">← Liste</button><b style="font-size:1.1rem">' + esc(et.prenom + ' ' + et.nom) + '</b></div>';
   [1, 2].forEach(function(nv){
@@ -1114,6 +1132,7 @@ function pDetail(i){
     });
     h += '</div>';
   });
+  h += pSuiviCard(et);
   h += '<div class="card"><h3>Enregistrements reçus (cartes sans modèle)</h3>';
   var vus = {}, dern = (et.envois || []).slice().sort(function(a, b){ return b.date - a.date });
   dern = dern.filter(function(e){ if (vus[e.id]) return false; vus[e.id] = 1; return true });
@@ -1128,7 +1147,7 @@ function pDetail(i){
     '<label>' + LIBELLE[2] + '<input type="number" min="0" max="20" step="0.5" id="n2" value="' + esc(n.n2 == null ? '' : n.n2) + '"></label></div>' +
     '<label>Commentaire pour l\'étudiant<textarea id="nComm">' + esc(n.comm || '') + '</textarea></label>' +
     '<div class="ctl"><button class="primaire" data-a="p-note" data-i="' + i + '">Enregistrer les notes</button>' +
-    '<button data-a="p-reset" data-i="' + i + '">Réinitialiser son mot de passe</button>' +
+    '<button data-a="p-pin" data-i="' + i + '">🔑 Nouveau PIN</button>' +
     '<button class="rouge" data-a="p-suppr" data-i="' + i + '">🗑 Supprimer l\'étudiant</button><span class="msg" id="noteMsg"></span></div></div>';
   $('#pZone').innerHTML = h;
 }
@@ -1177,6 +1196,21 @@ function pAction(a, b){
       else pRecharge();
     }).catch(function(e){ alert(e.message) });
   }
+  if (a === 'p-pin') {
+    var e3 = d.i !== undefined ? PROF.etudiants[+d.i] : { nom: d.nom, prenom: d.prenom };
+    var p = prompt('Nouveau code PIN pour ' + e3.prenom + ' ' + e3.nom + ' (4 à 6 chiffres).\nLaissez vide pour en générer un automatiquement :');
+    if (p === null) return;
+    p = p.trim();
+    if (p && !/^\d{4,6}$/.test(p)) return alert('Le PIN doit contenir 4 à 6 chiffres.');
+    return appel({ action: 'prof_pin', mdp: PROF.mdp, nom: e3.nom, prenom: e3.prenom, pin: p })
+      .then(function(j){ alert('PIN de ' + e3.prenom + ' ' + e3.nom + ' : ' + j.pin + '\nNotez-le et transmettez-le à l\'élève.'); return pRecharge() })
+      .catch(function(e){ alert(e.message) });
+  }
+  if (a === 'p-actif') {
+    var on = d.actif === '1';
+    if (!on && !confirm('Désactiver le compte de ' + d.prenom + ' ' + d.nom + ' ? Il ne pourra plus se connecter (ses données sont conservées).')) return;
+    return appel({ action: 'prof_actif', mdp: PROF.mdp, nom: d.nom, prenom: d.prenom, actif: on }).then(pRecharge).catch(function(e){ alert(e.message) });
+  }
   if (a === 'p-code') {
     if (!confirm('Créer un nouveau code de classe ? L\'ancien ne fonctionnera plus pour les premières connexions.')) return;
     return appel({ action: 'prof_code', mdp: PROF.mdp }).then(function(j){ PROF.code = j.codeClasse; pAccueil() }).catch(function(e){ alert(e.message) });
@@ -1208,7 +1242,7 @@ function pAjoute(liste){
   if (!liste.length || liste.some(function(x){ return !x.nom || !x.prenom })) { m.textContent = 'Chaque étudiant doit avoir un nom et un prénom.'; return }
   m.textContent = 'Ajout en cours…';
   appel({ action: 'prof_inscrire', mdp: PROF.mdp, eleves: liste }).then(function(j){
-    return pCharge(PROF.mdp).then(function(){ pAccueil(); $('#iMsg').textContent = '✔ ' + j.ajoutes + ' étudiant(s) ajouté(s)' });
+    return pCharge(PROF.mdp).then(function(){ pAccueil(); $('#iMsg').textContent = '✔ ' + j.ajoutes + ' étudiant(s) ajouté(s). PIN à transmettre : ' + (j.crees || []).map(function(x){ return x.nom + ' ' + x.prenom + ' → ' + x.pin }).join(' ; ') });
   }).catch(function(e){ m.textContent = '⚠ ' + e.message });
 }
 function lisListe(t){
@@ -1264,4 +1298,5 @@ reprise();
 </script>
 </body>
 </html>
+ 
  
