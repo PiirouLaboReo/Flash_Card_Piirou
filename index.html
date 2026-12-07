@@ -35,8 +35,6 @@ textarea{width:100%;min-height:80px}
 .barre{height:8px;background:#dde6ee;border-radius:6px;overflow:hidden}
 .barre i{display:block;height:100%;background:var(--bleu2);width:0;transition:width .35s}
 .prog{margin:8px 0;font-size:.88rem;color:var(--gris)}
-
-/* En-tête et navigation */
 header{background:linear-gradient(135deg,#16304f,var(--bleu));color:#fff;padding:10px 16px 8px;border-bottom:3px solid var(--or);position:relative}
 .entete{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .marque{font-family:Georgia,serif;font-size:1.3rem;font-weight:bold;letter-spacing:1px;color:#fff}
@@ -56,8 +54,6 @@ nav.bas .pastille{position:absolute;top:3px;left:calc(50% + 6px);background:var(
 main{width:100%;max-width:760px;margin:0 auto;padding:14px 14px 10px;flex:1}
 .pied{background:#16304f;color:#cfdcea;text-align:center;padding:16px 14px;font-size:.85rem;border-top:3px solid var(--or);margin-top:24px}
 .pied em{display:block;margin-top:3px;font-family:Georgia,serif;color:#e6d3a8}
-
-/* Liste des leçons */
 .lecon{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bord);border-radius:14px;padding:12px 14px;margin-bottom:10px;width:100%;text-align:left;color:var(--texte)}
 .lecon.verrou{opacity:.55}
 .lecon .num{width:44px;height:44px;border-radius:50%;background:var(--bleu2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
@@ -65,16 +61,12 @@ main{width:100%;max-width:760px;margin:0 auto;padding:14px 14px 10px;flex:1}
 .lecon .titre{flex:1;font-weight:600;color:var(--bleu)}
 .etoiles{color:var(--orv);letter-spacing:2px;white-space:nowrap}
 .etoiles .vide{color:#d5dee8}
-
-/* Feuille d'une leçon */
 .feuille{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .feuille[hidden]{display:none}
 .feuille .fond{position:absolute;inset:0;background:rgba(22,48,79,.45)}
 .feuille .boite{position:relative;background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
 .puces{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .puces span{background:#eef3f8;border-radius:999px;padding:3px 12px;font-family:Georgia,serif}
-
-/* Rappels */
 .boites{display:flex;align-items:flex-end;gap:8px;height:90px;margin:12px 0 4px}
 .bt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.78rem;color:var(--gris)}
 .bt i{display:block;width:100%;background:var(--bleu2);border-radius:6px 6px 0 0;min-height:3px}
@@ -84,14 +76,10 @@ main{width:100%;max-width:760px;margin:0 auto;padding:14px 14px 10px;flex:1}
 .grille3 b{display:block;font-size:1.4rem;color:var(--bleu)}
 details.fiche{background:#fff;border:1px solid var(--bord);border-radius:12px;margin-bottom:10px;padding:10px 14px}
 details.fiche summary{cursor:pointer;font-weight:bold;color:var(--bleu)}
-
-/* Sons */
 .son{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:2px 11px;margin:0 2px;border-radius:999px;font-family:Georgia,serif}
 .son.charge{opacity:.6}
 .son.indispo{opacity:.45;border-style:dashed}
 .son:disabled{border-style:dashed}
-
-/* Exercices (plein écran) */
 #runner{position:fixed;inset:0;z-index:50;background:var(--fond);display:none;flex-direction:column}
 #runner.ouvert{display:flex}
 .run-top{display:flex;align-items:center;gap:12px;padding:12px 14px;max-width:720px;margin:0 auto;width:100%}
@@ -113,6 +101,7 @@ details.fiche summary{cursor:pointer;font-weight:bold;color:var(--bleu)}
 .resultat{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:12px 14px;margin:12px 0;text-align:center}
 .resultat.ok{border-color:var(--ok);background:var(--okf)}
 .resultat.ko{border-color:var(--err);background:var(--errf)}
+.resultat.erreur{border-color:var(--or);background:var(--sable)}
 .note{display:flex;flex-direction:column;align-items:center}
 .note b{font-size:2rem;line-height:1.1}
 .note small{color:var(--gris)}
@@ -128,8 +117,6 @@ audio{width:100%;margin:6px 0}
 .stats3 small{display:block;font-weight:700;color:var(--gris);font-size:.7rem}
 .stats3 b{font-size:1.4rem;color:var(--bleu)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bleu);color:#fff;padding:9px 16px;border-radius:12px;z-index:70;font-size:.92rem;display:none;max-width:90vw;text-align:center}
-
-/* Connexion et espace enseignant */
 .login{width:calc(100% - 28px);max-width:420px;margin:40px auto;background:#fff;padding:28px;border-radius:16px;border:1px solid var(--bord);border-top:4px solid var(--bleu)}
 .login h1{color:var(--bleu);font-size:1.4rem;margin:0 0 6px}
 .login label{display:block;margin:10px 0}
@@ -140,7 +127,6 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}
 th,td{border:1px solid var(--bord);padding:6px 8px;text-align:left}
 th{background:#e6edf4;color:var(--bleu)}
 .defile{overflow-x:auto}
-.grand{font-size:1.9rem;font-weight:bold;letter-spacing:5px;color:var(--bleu);font-family:ui-monospace,Menlo,monospace}
 .ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bord)}
 .grille{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .grille label{flex:1 1 130px}
@@ -159,15 +145,14 @@ th{background:#e6edf4;color:var(--bleu)}
 'use strict';
 
 /* ==================== RÉGLAGES ==================== */
-// Adresse de votre déploiement Apps Script (se termine par /exec)
 var API = 'https://script.google.com/macros/s/AKfycbz1Tsj4F1jIIQKCebPlHfgKU_stVZpNeKNmdolwG1L-NuAlFvvlVtpT1us7PxaBRbBD/exec';
 var TITRE = 'Flash Card Piirou';
 var LIBELLE = { 1: 'Intermédiaire', 2: 'Confirmé' };
 var NOM_RAPPEL = 'Rappels';
-var TENTATIVES = 3;                 // essais par carte avant retour dans « Rappels »
-var SEUIL = { 1: 90, 2: 75 };       // % de réussite : 1 = similarité globale, 2 = prosodie
-var OBJECTIF = 30;                  // points par jour
-var INTERV = [0,0,1,3,7,14,30];     // jours avant révision selon la boîte
+var TENTATIVES = 3;
+var SEUIL = { 1: 80, 2: 75 };       // % de réussite : 1 = similarité, 2 = prosodie
+var OBJECTIF = 30;
+var INTERV = [0,0,1,3,7,14,30];
 var CLE_LS = 'piirou_session';
 var PIED = '<footer class="pied"><div>Tous droits réservés. Piirou© · version flashcards</div><em>fatuhia e Piirou</em></footer>';
 document.title = TITRE;
@@ -188,13 +173,13 @@ function fmt(s){ s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s 
 function dateCourte(t){ return new Date(t).toLocaleString('fr-FR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) }
 function etoiles(n){ var h = ''; for (var i = 1; i <= 3; i++) h += i <= n ? '★' : '<span class="vide">★</span>'; return '<span class="etoiles">' + h + '</span>' }
 var tToast = null;
-function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(tToast); tToast = setTimeout(function(){ e.style.display = 'none' }, 2800) }
+function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(tToast); tToast = setTimeout(function(){ e.style.display = 'none' }, 4000) }
 function setEtat(t, cl){ var e = $('#etat'); if (e) { e.textContent = t; e.className = 'etat ' + (cl || '') } }
 
 /* ==================== COMMUNICATION ==================== */
 var USER = null, MEMO = true, S = null, NOTES = null;
 var CONTENU_LECONS = { 1: [], 2: [] }, ALL = [], RAPPELS = [], SONS = {}, CONS = { 1: '', 2: '', R: '' }, MANQUANTS = [];
-var imgCache = {}, sonCache = {}, AU_EN_COURS = null;
+var imgCache = {}, sonCache = {}, sonErr = {}, AU_EN_COURS = null;
 
 function appel(o){
   if (API.indexOf('https://') !== 0) return Promise.reject(new Error('Adresse de l\'application non renseignée dans index.html'));
@@ -209,7 +194,6 @@ function appel(o){
       return j;
     });
 }
-// Chaque requête élève envoie soit le jeton de session, soit le mot de passe saisi
 function auth(o){
   o.nom = USER.nom; o.prenom = USER.prenom;
   if (USER.token) o.token = USER.token; else o.pin = USER.pin;
@@ -236,7 +220,7 @@ function enregistreLocal(){
   } catch (e) {}
 }
 
-/* ==================== IMAGES ET SONS (chargement à la demande) ==================== */
+/* ==================== IMAGES ET SONS ==================== */
 function fetchImage(id){
   if (imgCache[id]) return Promise.resolve(imgCache[id]);
   return auth({ action: 'image', id: id }).then(function(j){
@@ -253,12 +237,20 @@ function chargeImages(root){
     }).catch(function(){ z.innerHTML = '' });
   });
 }
+
+// Les sons sont demandés UN PAR UN : une erreur sur l'un n'empêche pas les autres,
+// et la raison exacte (trop lourd, pas un audio, etc.) est gardée dans sonErr.
 function chargeSons(ids){
-  var todo = ids.filter(function(x, i){ return x && ids.indexOf(x) === i && !sonCache[x] }).slice(0, 25);
-  if (!todo.length) return Promise.resolve();
-  return auth({ action: 'sons', ids: todo }).then(function(j){
-    (j.sons || []).forEach(function(s){ sonCache[s.id] = URL.createObjectURL(b64Blob(s.data, s.mime)) });
-  });
+  var todo = ids.filter(function(x, i){ return x && ids.indexOf(x) === i && !sonCache[x] });
+  return todo.reduce(function(p, id){
+    return p.then(function(){
+      return auth({ action: 'sons', ids: [id] }).then(function(j){
+        var s = (j.sons || [])[0];
+        if (s) { sonCache[id] = URL.createObjectURL(b64Blob(s.data, s.mime)); delete sonErr[id]; }
+        else sonErr[id] = (j.erreurs && j.erreurs[id]) || 'non renvoyé par le serveur';
+      }).catch(function(e){ sonErr[id] = e.message });
+    });
+  }, Promise.resolve());
 }
 function precharge(cartes){
   chargeSons(cartes.map(function(c){ return c.son }).filter(Boolean)).catch(function(){});
@@ -278,10 +270,10 @@ function jouerSon(b){
   b.classList.add('charge');
   chargeSons([id]).then(function(){
     b.classList.remove('charge');
-    if (!sonCache[id]) { b.classList.add('indispo'); return }
+    if (!sonCache[id]) { b.classList.add('indispo'); b.title = sonErr[id] || ''; toast('Son indisponible : ' + (sonErr[id] || 'inconnu')); return }
     AU_EN_COURS = new Audio(sonCache[id]);
     AU_EN_COURS.play().catch(function(){});
-  }).catch(function(){ b.classList.remove('charge'); b.classList.add('indispo') });
+  });
 }
 document.addEventListener('toggle', function(ev){
   var d = ev.target;
@@ -321,7 +313,6 @@ function ecranConnexion(msg, pre){
   $$('.login input').forEach(function(i){ i.addEventListener('keydown', function(e){ if (e.key === 'Enter') valide() }) });
   $('#lProf').onclick = ecranProf;
 }
-
 function connecte(u, neuf, classe, memo){
   $('#lBtn').disabled = true;
   $('#lMsg').textContent = 'Connexion…';
@@ -338,12 +329,8 @@ function connecte(u, neuf, classe, memo){
       enregistreLocal();
       ouvre(j);
     })
-    .catch(function(e){
-      ecranConnexion('⚠ ' + e.message, { nom: u.nom, prenom: u.prenom, neuf: neuf, memo: memo });
-    });
+    .catch(function(e){ ecranConnexion('⚠ ' + e.message, { nom: u.nom, prenom: u.prenom, memo: memo }) });
 }
-
-// Reconnexion automatique avec le jeton enregistré
 function reprise(){
   var m = memoLocal();
   if (!m || !m.token) return ecranConnexion();
@@ -358,7 +345,6 @@ function reprise(){
       ecranConnexion('Votre session a expiré : reconnectez-vous.', { nom: m.nom, prenom: m.prenom });
     });
 }
-
 function deconnexion(){
   if (USER && USER.token) appel({ action: 'deconnexion', token: USER.token }).catch(function(){});
   try { localStorage.removeItem(CLE_LS) } catch (e) {}
@@ -389,13 +375,10 @@ function prepare(c){
   SONS = r.sons || {};
   CONS.R = r.consigne || '';
 }
-
-// Retire de la progression les cartes qui n'existent plus
 function prune(){
   var ok = {}; ALL.forEach(function(c){ ok[c.k] = 1 });
   Object.keys(S.cartes).forEach(function(k){ if (!ok[k]) delete S.cartes[k] });
 }
-
 function ouvre(j){
   S = Object.assign(vide(), j.etat || {});
   S.cartes = S.cartes || {}; S.lecons = S.lecons || {};
@@ -405,7 +388,6 @@ function ouvre(j){
   prune();
   demarre();
 }
-
 var tSync = null;
 function sauve(){
   setEtat('Enregistrement…', '');
@@ -485,7 +467,7 @@ function montreOnglet(id){
   window.scrollTo(0, 0);
 }
 
-/* ---------- Niveaux : liste des leçons ---------- */
+/* ---------- Niveaux ---------- */
 function ouverte(n, i){ return i === 0 || S.lecons[CONTENU_LECONS[n][i - 1].id] !== undefined }
 function vueNiveau(n){
   var L = CONTENU_LECONS[n], faits = L.filter(function(l){ return S.lecons[l.id] !== undefined }).length;
@@ -557,7 +539,6 @@ function ctx(){
   if (!ACTX) { var A = window.AudioContext || window.webkitAudioContext; ACTX = new A() }
   return ACTX;
 }
-
 function ouvreRunner(){
   $('#runner').innerHTML = '<div class="run-top"><button class="x" data-a="quitte" aria-label="Quitter">✕</button><div class="barre"><i id="rBarre"></i></div></div>' +
     '<div class="run-corps" id="rCorps"></div><div class="run-bas" id="rBas"></div>';
@@ -574,7 +555,6 @@ function fermeRunner(){
   document.body.style.overflow = '';
   RUN = null;
 }
-
 function lanceLecon(n, i){
   var l = CONTENU_LECONS[n][i];
   RUN = { mode: 'lecon', lecon: l, file: melange(l.cartes).map(function(c){ return { c: c } }),
@@ -592,15 +572,12 @@ function lanceRevision(libre){
   ouvreRunner();
   prochaine();
 }
-
-// Une carte : recto (consigne + enregistrement) puis verso (réponse, résultat)
 function prochaine(){
   if (!RUN.file.length) return fin();
   RUN.it = { c: RUN.file[0].c, tent: 0, blob: null, url: '', res: null, analyse: false, envoi: false, envoye: false, phase: 'recto' };
   $('#rBarre').style.width = Math.round(100 * RUN.fait / RUN.total) + '%';
   vueRecto();
 }
-
 function vueRecto(){
   var c = RUN.it.c;
   var invite = c.type === 'image' ? (c.t || 'Décrivez l\'image') : 'Dites en reo :';
@@ -611,8 +588,6 @@ function vueRecto(){
   chargeImages($('#rCorps'));
   majRecto();
 }
-
-// Met à jour le bas du recto selon l'état (enregistrement, analyse, envoi, prêt pour le verso)
 function majRecto(){
   if (!RUN || !RUN.it || RUN.it.phase === 'verso') return;
   var it = RUN.it, enr = $('#enr'), bas = $('#rBas');
@@ -632,10 +607,14 @@ function majRecto(){
     bas.innerHTML = '<button class="grosbtn" data-a="verso">Retourner la carte</button>';
     return;
   }
+  if (it.blob && it.echec) {
+    enr.innerHTML = '<div class="msg">' + esc(it.echec) + '</div>';
+    bas.innerHTML = '<button class="grosbtn" data-a="rec">🎙 Réessayer l\'enregistrement</button>';
+    return;
+  }
   enr.innerHTML = '<div class="msg">Appuyez, dites la réponse, puis arrêtez-vous.</div>';
   bas.innerHTML = '<button class="grosbtn" data-a="rec">🎙 Appuyer et parler</button>';
 }
-
 function enregistre(){
   if (!navigator.mediaDevices || !window.MediaRecorder) return toast('Votre navigateur ne permet pas l\'enregistrement.');
   var c = ctx(); if (c.state === 'suspended') c.resume();
@@ -652,8 +631,6 @@ function enregistre(){
     majRecto();
   }).catch(function(e){ toast('Micro inaccessible : autorisez le micro (' + e.name + ')') });
 }
-
-// Arrête après 1,2 s de silence suivant la voix, après 6 s sans voix, ou au bout de 10 s
 function detecteSilence(stream){
   var c = ctx();
   var src = c.createMediaStreamSource(stream), an = c.createAnalyser(), d = new Float32Array(1024);
@@ -683,8 +660,6 @@ function finEnregistrement(stream, blob){
   it.url = URL.createObjectURL(blob);
   it.tent++;
   if (!it.c.son) {
-    // Pas de modèle du professeur : l'enregistrement est transmis pour correction.
-    // « envoye » n'est vrai qu'après réception par le serveur.
     it.envoi = true;
     majRecto();
     blobB64(blob).then(function(data){
@@ -704,17 +679,18 @@ function finEnregistrement(stream, blob){
   it.analyse = true;
   majRecto();
   analyse(it.c, blob).then(function(res){
-    if (RUN && RUN.it === it) { it.res = res; it.analyse = false; majRecto() }
+    if (RUN && RUN.it === it) { it.res = res; it.analyse = false; it.echec = ''; majRecto() }
   }).catch(function(e){
     if (RUN && RUN.it === it) {
-      it.tent--; it.blob = null; it.url = ''; it.analyse = false;
-      toast('⚠ ' + e.message);
+      // L'enregistrement reste utilisable : on indique la cause exacte, sans revenir à zéro
+      it.analyse = false; it.res = null; it.echec = '⚠ Correction impossible : ' + e.message;
+      it.tent--;
       majRecto();
     }
   });
 }
 
-/* ---------- Verso : réponse, résultat, suite ---------- */
+/* ---------- Verso ---------- */
 function verso(){
   var it = RUN.it, c = it.c, res = it.res;
   it.phase = 'verso';
@@ -735,28 +711,28 @@ function verso(){
         ? 'Modèle introuvable dans Drive : « ' + esc(c.sonNom) + ' ». Placez ce fichier dans Niveau ' + c.niv + ' / Audio, avec exactement ce nom.'
         : 'Aucun modèle indiqué pour cette carte (la ligne n\'a pas de SON=nom.mp3 dans exercices.txt).') +
       ' Votre enregistrement a été transmis à votre enseignant.</p></div>';
+  } else if (it.echec) {
+    h += '<div class="resultat erreur"><p class="msg">' + esc(it.echec) + '</p></div>';
   }
-
   $('#rCorps').innerHTML = h;
   $('#rCorps').scrollTop = 0;
   chargeImages($('#rCorps'));
   var passe = !c.son || !!(res && res.pass), restants = TENTATIVES - it.tent, bas;
   if (passe) bas = '<button class="grosbtn vert" data-a="continue" data-ok="1">Continuer</button>';
+  else if (!res) bas = '<div class="duo"><button class="grosbtn" data-a="reessaie">Réenregistrer</button>' +
+    '<button class="grosbtn rouge" data-a="continue" data-ok="0">Passer</button></div>';
   else if (restants > 0) bas = '<div class="duo"><button class="grosbtn" data-a="reessaie">Réessayer (' + restants + ' restant' + (restants > 1 ? 's' : '') + ')</button>' +
     '<button class="grosbtn rouge" data-a="continue" data-ok="0">Passer</button></div>';
   else bas = '<p class="msg centre">3 essais utilisés : la carte reviendra dans « ' + NOM_RAPPEL + ' ».</p>' +
     '<button class="grosbtn rouge" data-a="continue" data-ok="0">Continuer</button>';
   $('#rBas').innerHTML = bas;
 }
-
 function reessaie(){
   var it = RUN.it;
   if (it.url) URL.revokeObjectURL(it.url);
-  it.blob = null; it.url = ''; it.res = null; it.envoye = false; it.phase = 'recto';
+  it.blob = null; it.url = ''; it.res = null; it.envoye = false; it.echec = ''; it.phase = 'recto';
   vueRecto();
 }
-
-// Fin d'une carte : révision espacée et compte de la séance
 function termineCarte(passe){
   var it = RUN.it, c = it.c, premier = passe && it.tent === 1;
   noteCarte(c, premier);
@@ -774,7 +750,6 @@ function termineCarte(passe){
   sauve();
   prochaine();
 }
-
 function fin(){
   var nb = RUN.nb, prec = nb ? Math.round(100 * RUN.bons / nb) : 100, err = RUN.err;
   var etoile = err === 0 ? 3 : (err <= Math.ceil(nb / 4) ? 2 : 1);
@@ -792,7 +767,6 @@ function fin(){
     (err ? '<p class="msg">Les cartes non validées reviendront dans l\'onglet « ' + NOM_RAPPEL + ' ».</p>' : '') + '</div>';
   $('#rBas').innerHTML = '<button class="grosbtn vert" data-a="run-fermer">Continuer</button>';
 }
-
 function quitte(){
   if (!RUN) return;
   if (!confirm('Quitter la séance ? Les cartes déjà validées sont conservées.')) return;
@@ -802,20 +776,24 @@ function quitte(){
 }
 
 /* ==================== ANALYSE DE LA VOIX ==================== */
-function decode(blob){
+function decode(blob, quoi){
   return blob.arrayBuffer().then(function(ab){
-    return new Promise(function(res, rej){ ctx().decodeAudioData(ab, res, rej) });
+    return new Promise(function(res, rej){
+      ctx().decodeAudioData(ab, res, function(){
+        rej(new Error(quoi + ' : format non lu par le navigateur (' + (blob.type || 'type inconnu') + ', ' + Math.round(blob.size / 1024) + ' Ko)'));
+      });
+    });
   });
 }
 function sonReference(id){
   return chargeSons([id]).then(function(){
-    if (!sonCache[id]) throw new Error('Modèle du professeur indisponible');
+    if (!sonCache[id]) throw new Error('modèle du professeur indisponible' + (sonErr[id] ? ' : ' + sonErr[id] : ''));
     return fetch(sonCache[id]).then(function(r){ return r.blob() });
   });
 }
 function analyse(c, blob){
   return sonReference(c.son).then(function(ref){
-    return Promise.all([decode(ref), decode(blob)]);
+    return Promise.all([decode(ref, 'Modèle du professeur'), decode(blob, 'Votre enregistrement')]);
   }).then(function(b){
     if (c.niv === 1) {
       var s = similarite(empreinteSpectrale(b[0]), empreinteSpectrale(b[1]));
@@ -825,7 +803,6 @@ function analyse(c, blob){
     return { score: p.score, detail: p.detail, pass: p.score >= SEUIL[2] };
   });
 }
-
 function mono(buf){
   var L = buf.length, o = new Float32Array(L), ch = buf.numberOfChannels;
   for (var c = 0; c < ch; c++) { var d = buf.getChannelData(c); for (var i = 0; i < L; i++) o[i] += d[i] / ch }
@@ -836,7 +813,6 @@ function sousEchantillonne(x, sr, cible){
   for (var i = 0; i < n; i++) { var s = 0; for (var j = 0; j < k; j++) s += x[i * k + j]; y[i] = s / k }
   return { x: y, sr: sr / k };
 }
-// Énergie (RMS) par trame
 function trames(x, win, hop){
   var n = Math.max(0, Math.floor((x.length - win) / hop) + 1), r = new Float64Array(n);
   for (var t = 0; t < n; t++) {
@@ -846,7 +822,6 @@ function trames(x, win, hop){
   }
   return r;
 }
-// Enveloppe en dB relative au maximum, limitée à la zone parlée
 function enveloppe(x, sr){
   var win = Math.round(sr * 0.03), hop = Math.round(sr * 0.01), r = trames(x, win, hop), mx = 0;
   for (var i = 0; i < r.length; i++) if (r[i] > mx) mx = r[i];
@@ -857,7 +832,6 @@ function enveloppe(x, sr){
   if (a < 0) return null;
   return { db: db.slice(a, b + 1), rms: Array.prototype.slice.call(r, a, b + 1), debut: a, fin: b };
 }
-// Fréquence fondamentale (autocorrélation normalisée), une valeur par trame de 10 ms, null si non voisé
 function f0(x, sr){
   var win = Math.round(sr * 0.04), hop = Math.round(sr * 0.01), r = trames(x, win, hop), mx = 0;
   for (var i = 0; i < r.length; i++) if (r[i] > mx) mx = r[i];
@@ -879,7 +853,6 @@ function f0(x, sr){
   return out;
 }
 function argmax(a){ var m = 0; for (var i = 1; i < a.length; i++) if (a[i] > a[m]) m = i; return m }
-// Caractéristiques prosodiques d'un enregistrement
 function prosodieBrut(buf){
   var x = mono(buf), d = sousEchantillonne(x, buf.sampleRate, 16000);
   var env = enveloppe(d.x, d.sr);
@@ -888,7 +861,7 @@ function prosodieBrut(buf){
   var st = [];
   if (tons.length >= 5) {
     var tri = tons.slice().sort(function(a, b){ return a - b }), med = tri[tri.length >> 1];
-    st = tons.map(function(v){ return 12 * Math.log2(v / med) });  // demi-tons autour de la médiane
+    st = tons.map(function(v){ return 12 * Math.log2(v / med) });
   }
   var env01 = env.db.map(function(v){ return Math.max(0, Math.min(1, (v + 35) / 35)) });
   var pause = env.db.filter(function(v){ return v < -20 }).length / env.db.length;
@@ -920,7 +893,6 @@ function scoreDtw(a, b, tol){
   if (!a.length || !b.length) return 0;
   return 100 * Math.max(0, 1 - dtw1(a, b) / tol);
 }
-// Prosodie : intonation (contour de hauteur), rythme (enveloppe, pauses, durée), accentuation (position des pics)
 function prosodie(A, B){
   var pa = prosodieBrut(A), pb = prosodieBrut(B);
   if (!pa || !pb) return { score: 0, detail: null };
@@ -934,8 +906,6 @@ function prosodie(A, B){
   return { score: Math.max(0, Math.min(100, score)),
     detail: { intonation: Math.round(inton), rythme: Math.round(rythme), accent: Math.round(accent) } };
 }
-
-// Similarité spectrale (niveau intermédiaire) : bandes d'énergie, alignement temporel
 function fft(re, im){
   var n = re.length, i, j = 0, k, len, t;
   for (i = 1; i < n; i++) {
@@ -1024,7 +994,6 @@ function changeMdp(){
 
 /* ==================== ESPACE ENSEIGNANT ==================== */
 var PROF = null, VUE = 'inscrits';
-
 function ecranProf(){
   PROF = null; USER = null;
   document.body.classList.add('sansnav');
@@ -1193,14 +1162,6 @@ function pAction(a, b){
     if (!confirm('Retirer ' + d.prenom + ' ' + d.nom + ' de la liste ? Son accès est bloqué, ses travaux sont conservés.')) return;
     return appel({ action: 'prof_desinscrire', mdp: PROF.mdp, nom: d.nom, prenom: d.prenom }).then(pRecharge).catch(function(e){ alert(e.message) });
   }
-  if (a === 'p-mdp' || a === 'p-reset') {
-    var et = a === 'p-reset' ? PROF.etudiants[+d.i] : { nom: d.nom, prenom: d.prenom };
-    if (!confirm('Réinitialiser le mot de passe de ' + et.prenom + ' ' + et.nom + ' ? Il en choisira un nouveau avec le code de classe.')) return;
-    return appel({ action: 'prof_reset', mdp: PROF.mdp, nom: et.nom, prenom: et.prenom }).then(function(){
-      if ($('#noteMsg')) $('#noteMsg').textContent = '✔ Mot de passe réinitialisé';
-      else pRecharge();
-    }).catch(function(e){ alert(e.message) });
-  }
   if (a === 'p-pin') {
     var e3 = d.i !== undefined ? PROF.etudiants[+d.i] : { nom: d.nom, prenom: d.prenom };
     var p = prompt('Nouveau code PIN pour ' + e3.prenom + ' ' + e3.nom + ' (4 à 6 chiffres).\nLaissez vide pour en générer un automatiquement :');
@@ -1215,17 +1176,6 @@ function pAction(a, b){
     var on = d.actif === '1';
     if (!on && !confirm('Désactiver le compte de ' + d.prenom + ' ' + d.nom + ' ? Il ne pourra plus se connecter (ses données sont conservées).')) return;
     return appel({ action: 'prof_actif', mdp: PROF.mdp, nom: d.nom, prenom: d.prenom, actif: on }).then(pRecharge).catch(function(e){ alert(e.message) });
-  }
-  if (a === 'p-code') {
-    if (!confirm('Créer un nouveau code de classe ? L\'ancien ne fonctionnera plus pour les premières connexions.')) return;
-    return appel({ action: 'prof_code', mdp: PROF.mdp }).then(function(j){ PROF.code = j.codeClasse; pAccueil() }).catch(function(e){ alert(e.message) });
-  }
-  if (a === 'p-copier') {
-    var t = TITRE + '\n' + location.origin + location.pathname + '\nCode de classe : ' + PROF.code +
-      '\nCliquez sur « Première connexion », puis choisissez votre mot de passe.';
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $('#pInfo').textContent = '✔ Message copié' }, function(){ prompt('Copiez ce message :', t) });
-    else prompt('Copiez ce message :', t);
-    return;
   }
   if (a === 'p-detail') return pDetail(+d.i);
   if (a === 'p-retour') return pAccueil();
